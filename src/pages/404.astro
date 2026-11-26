@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import { site } from '../data/site';
+---
+<Layout
+  title="404 — Lost in the Woods · AmaDerrp"
+  description="Page not found — you wandered off the forest path. Head back to AmaDerrp's home page or official links hub."
+>
+  <section style="text-align:center;padding:36px 0" aria-labelledby="not-found-heading">
+    <span class="eyebrow">🪿 404 · {site.community.gooseCommand}</span>
+    <h1 id="not-found-heading">Lost in the woods</h1>
+    <p class="lede" style="max-width:560px;margin:0 auto 14px">
+      Looks like Goose stole the trail marker for this page — or the path you followed doesn’t exist in this part of the forest.
+    </p>
+    <p class="muted" style="max-width:520px;margin:0 auto 24px">
+      Try typing <code>{site.community.gooseCommand}</code> for moral support, or follow the lantern light back to camp:
+    </p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="cta" href="/">Back to Home</a>
+      <a class="cta secondary" href="/links">All Official Links (/links)</a>
+    </div>
+  </section>
+  <CrystalDivider />
+</Layout>

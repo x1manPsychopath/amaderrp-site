@@ -1,0 +1,975 @@
+/* AmaDerrp design system — v3 character first, forest/cream system underneath.
+   Base palette from tutorial §2a + v3 character tokens sampled from ama-v3-fullbody.png. */
+:root {
+  /* Ruled base palette (§2a) */
+  --forest-deep: #152A1B;
+  --forest: #1F4D2E;
+  --mint: #3ED598;
+  --pill-green: #22B573;
+  --cream: #FFF6E0;
+  --paper: #F7F5EF;
+  --wood: #8A5A33;
+  --pink: #E7549A;
+  --firefly: #FFE98A;
+
+  /* Tutorial alias tokens */
+  --charcoal: #152A1B;
+  --deep-teal: #1F4D2E;
+  --teal: #22B573;
+  --teal-bright: #3ED598;
+  --soft-cyan: #1F4D2E;
+  --amber: #E7549A;
+  --surface: #FFF6E0;
+  --surface-2: #F7F5EF;
+  --text: #1B2B1E;
+  --silver: #273A2B;
+  --muted: #435847;
+  --line: rgba(21, 42, 27, 0.16);
+  --line-strong: rgba(20, 82, 76, 0.28);
+
+  /* AmaDerrp v3 character tokens (§3) */
+  --v3-teal: #14524C;
+  --v3-ice: #BFEAF2;
+  --v3-crystal: #79C7D6;
+  --v3-burgundy: #6E1E2E;
+  --v3-eye: #C04B9A;
+
+  /* Geometry, elevation & typography */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 8px 24px rgba(21, 42, 27, 0.08);
+  --shadow-card: 0 14px 34px rgba(21, 42, 27, 0.12);
+  --shadow-frame: 0 24px 60px rgba(0, 0, 0, 0.42);
+  --font-head: "Baloo 2", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--forest-deep);
+  background-image:
+    radial-gradient(900px 420px at 12% 0%, rgba(20, 82, 76, 0.45), transparent 65%),
+    radial-gradient(700px 380px at 88% 8%, rgba(191, 234, 242, 0.14), transparent 60%),
+    radial-gradient(500px 320px at 50% 100%, rgba(255, 233, 138, 0.08), transparent 65%);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accessibility: Skip link & focus states */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 999;
+  background: var(--mint);
+  color: var(--forest-deep);
+  font-family: var(--font-head);
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--v3-teal);
+  outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.schedule-strip :focus-visible {
+  outline-color: var(--firefly);
+}
+
+/* Containers */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top live-schedule strip */
+.schedule-strip {
+  background: linear-gradient(90deg, var(--forest-deep), var(--v3-teal), var(--forest-deep));
+  border-bottom: 1px solid rgba(191, 234, 242, 0.2);
+  color: var(--cream);
+  font-size: 0.9rem;
+  padding: 7px 0;
+}
+
+.schedule-strip-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.strip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.firefly-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--firefly);
+  box-shadow: 0 0 10px var(--firefly);
+  display: inline-block;
+}
+
+.strip-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.strip-links a {
+  color: var(--v3-ice);
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.strip-links a:hover {
+  color: var(--mint);
+  text-decoration: underline;
+}
+
+/* Site Header (Dark Forest outside frame) */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(21, 42, 27, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid rgba(121, 199, 214, 0.25);
+}
+
+.header-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--mint);
+  font-family: var(--font-head);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.brand-wordmark {
+  color: var(--mint);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.brand-crystal {
+  color: var(--v3-ice);
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-tag {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(20, 82, 76, 0.85);
+  color: var(--v3-ice);
+  border: 1px solid rgba(191, 234, 242, 0.38);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.site-nav {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.site-nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.site-nav a:hover {
+  background: rgba(191, 234, 242, 0.14);
+  color: var(--mint);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--mint);
+  color: var(--forest-deep);
+  font-weight: 800;
+}
+
+/* Cream Parchment Inner Frame (Dark forest outside, light cream inside) */
+.forest-frame {
+  flex: 1;
+  padding: 28px 16px 44px;
+}
+
+.cream-canvas {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: var(--cream);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(121, 199, 214, 0.38);
+  box-shadow: var(--shadow-frame);
+  padding: 40px 40px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle crystal-shard top edge motif inside the cream canvas */
+.cream-canvas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--v3-teal) 0%,
+    var(--v3-crystal) 22%,
+    var(--v3-ice) 38%,
+    var(--mint) 55%,
+    var(--v3-burgundy) 78%,
+    var(--v3-teal) 100%
+  );
+}
+
+/* Typography inside cream canvas */
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  color: var(--forest);
+  line-height: 1.15;
+  margin: 0 0 0.55em;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 4.6vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--forest-deep);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 800;
+  color: var(--forest);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--v3-teal);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+a {
+  color: var(--v3-teal);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--v3-burgundy);
+}
+
+/* Eyebrow & Pills */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--v3-burgundy);
+  background: rgba(110, 30, 46, 0.08);
+  border: 1px solid rgba(110, 30, 46, 0.22);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20, 82, 76, 0.11);
+  color: var(--v3-teal);
+  border: 1px solid rgba(20, 82, 76, 0.26);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.pill.burgundy {
+  background: rgba(110, 30, 46, 0.1);
+  color: var(--v3-burgundy);
+  border-color: rgba(110, 30, 46, 0.26);
+}
+
+.pill.forest {
+  background: rgba(31, 77, 46, 0.12);
+  color: var(--forest);
+  border-color: rgba(31, 77, 46, 0.26);
+}
+
+.pill.wood {
+  background: rgba(138, 90, 51, 0.12);
+  color: #633E20;
+  border-color: rgba(138, 90, 51, 0.3);
+}
+
+/* Buttons / CTAs (All WCAG AAA contrast verified) */
+.cta-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  align-items: center;
+}
+
+a.cta, button.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--v3-teal);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 999px;
+  padding: 13px 26px;
+  border: 2px solid var(--v3-teal);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+a.cta:hover, button.cta:hover {
+  background: var(--forest-deep);
+  border-color: var(--forest-deep);
+  color: var(--mint);
+  transform: translateY(-2px);
+}
+
+a.cta.secondary {
+  background: var(--paper);
+  border: 2px solid var(--v3-burgundy);
+  color: var(--v3-burgundy);
+  box-shadow: none;
+}
+
+a.cta.secondary:hover {
+  background: var(--v3-burgundy);
+  color: #FFFFFF;
+}
+
+a.cta.mint {
+  background: var(--mint);
+  border-color: var(--forest);
+  color: var(--forest-deep);
+}
+
+a.cta.mint:hover {
+  background: var(--forest);
+  color: #FFFFFF;
+}
+
+/* Hero split layout with v3 character card */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+  padding: 12px 0 28px;
+}
+
+.hero-copy .lede {
+  font-size: 1.15rem;
+  color: var(--silver);
+}
+
+.bio-quote {
+  background: var(--paper);
+  border-left: 4px solid var(--v3-crystal);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 18px;
+  margin: 16px 0 20px;
+  font-weight: 700;
+  color: var(--forest-deep);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Framed v3 Character Card (never crops head or feet) */
+.character-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--paper) 88%, rgba(191, 234, 242, 0.28) 100%);
+  border: 2px solid var(--v3-crystal);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 14px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  text-align: center;
+  max-width: 370px;
+  margin: 0 auto;
+}
+
+/* Crystal shard corner accents on character card */
+.character-card::before,
+.character-card::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--v3-ice), var(--v3-crystal));
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  pointer-events: none;
+}
+
+.character-card::before {
+  top: -10px;
+  right: 22px;
+}
+
+.character-card::after {
+  bottom: -10px;
+  left: 22px;
+}
+
+.character-frame-inner {
+  background: #FFFFFF;
+  border: 1px solid rgba(121, 199, 214, 0.45);
+  border-radius: 18px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-img {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.character-caption {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.character-caption strong {
+  color: var(--v3-teal);
+  font-family: var(--font-head);
+  font-size: 1rem;
+}
+
+/* Crystal Shard Divider (signature v3 jacket/boot crystal motif) */
+.crystal-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 34px 0;
+  color: var(--v3-teal);
+}
+
+.crystal-divider::before,
+.crystal-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(20, 82, 76, 0.28), transparent);
+}
+
+.crystal-shards-svg {
+  display: block;
+  width: 96px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Sections & Cards */
+section {
+  padding: 20px 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.section-head p {
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--v3-crystal);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle crystal facet in top-right corner of cards */
+.card.crystal-card {
+  border-top: 3px solid var(--v3-teal);
+}
+
+.card.crystal-card.burgundy-top {
+  border-top-color: var(--v3-burgundy);
+}
+
+.card.crystal-card.forest-top {
+  border-top-color: var(--forest);
+}
+
+.card .day {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--forest-deep);
+  margin-bottom: 4px;
+}
+
+.card .time {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Callout / Banner boxes */
+.callout {
+  background: linear-gradient(135deg, rgba(191, 234, 242, 0.32), var(--paper));
+  border: 1.5px solid var(--v3-crystal);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin: 18px 0;
+}
+
+.callout.burgundy {
+  background: linear-gradient(135deg, rgba(110, 30, 46, 0.06), var(--paper));
+  border-color: rgba(110, 30, 46, 0.35);
+}
+
+.callout.forest {
+  background: linear-gradient(135deg, rgba(31, 77, 46, 0.08), var(--paper));
+  border-color: rgba(31, 77, 46, 0.32);
+}
+
+/* Social cards & rows (Links page + Home social row + Footer) */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 12px;
+}
+
+.social-pill-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  text-decoration: none;
+  color: var(--forest-deep);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.social-pill-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--v3-teal);
+  background: #FFFFFF;
+  color: var(--v3-teal);
+}
+
+.social-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(20, 82, 76, 0.1);
+  color: var(--v3-teal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.social-pill-card:hover .social-icon-box,
+.linktree-card:hover .social-icon-box {
+  background: var(--v3-teal);
+  color: var(--v3-ice);
+}
+
+.social-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.social-label {
+  font-weight: 800;
+  font-size: 0.96rem;
+  line-height: 1.25;
+  color: var(--forest-deep);
+}
+
+.social-handle {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Links page (/links) dedicated mobile-first link hub */
+.links-hub {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.links-profile {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* CSS crop of the head area ONLY from /ama-v3-fullbody.png (§3 rule) */
+.avatar-crop {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  overflow: hidden;
+  border: 3px solid var(--v3-teal);
+  box-shadow: 0 0 0 4px var(--v3-ice), var(--shadow-card);
+  background: #FFFFFF;
+  position: relative;
+}
+
+.avatar-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 5%;
+  transform: scale(2.35);
+  transform-origin: 50% 11%;
+  display: block;
+}
+
+.linktree-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.linktree-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--paper);
+  border: 2px solid rgba(20, 82, 76, 0.22);
+  border-radius: 18px;
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--forest-deep);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.linktree-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--v3-teal);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+}
+
+.linktree-card-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.linktree-card-arrow {
+  color: var(--v3-teal);
+  font-weight: 800;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+/* Gallery filter bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+
+.filter-btn {
+  background: var(--paper);
+  color: var(--forest-deep);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover,
+.filter-btn[aria-pressed="true"],
+.filter-btn.active {
+  background: var(--v3-teal);
+  color: #FFFFFF;
+  border-color: var(--v3-teal);
+}
+
+/* Footer (Dark Forest frame) */
+.site-footer {
+  background: var(--forest-deep);
+  border-top: 2px solid rgba(121, 199, 214, 0.22);
+  color: var(--cream);
+  padding: 36px 0 48px;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.footer-brand-name {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--mint);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.footer-copy {
+  color: rgba(255, 246, 224, 0.86);
+  font-size: 0.94rem;
+  margin-bottom: 10px;
+}
+
+.footer-discord {
+  display: inline-block;
+  background: rgba(20, 82, 76, 0.55);
+  border: 1px solid rgba(191, 234, 242, 0.3);
+  color: var(--v3-ice);
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 246, 224, 0.08);
+  border: 1px solid rgba(191, 234, 242, 0.22);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-social-link:hover {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--forest-deep);
+}
+
+.footer-bottom {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(191, 234, 242, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: rgba(255, 246, 224, 0.82);
+}
+
+.footer-bottom a {
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.footer-bottom a:hover {
+  color: var(--firefly);
+}
+
+/* Subtle rise animation */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cream-canvas {
+  animation: fadeRise 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .cream-canvas {
+    padding: 28px 22px 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-in {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-nav {
+    width: 100%;
+    gap: 4px;
+  }
+  .site-nav a {
+    padding: 6px 11px;
+    font-size: 0.9rem;
+  }
+  .forest-frame {
+    padding: 14px 10px 28px;
+  }
+  .cream-canvas {
+    padding: 22px 16px 30px;
+    border-radius: 20px;
+  }
+}

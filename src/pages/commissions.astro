@@ -1,0 +1,141 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { site } from '../data/site';
+import { socialByKey } from '../data/socials';
+
+// HARD RULE (§2 & §4.4):
+// - VGen ONLY (https://vgen.co/amaderrp)
+// - NEVER invite, imply, or link a DM/whisper commission route.
+// - Prices are HIDDEN by default behind site.commissions.showPrices (default false).
+// - Never show any banner price.
+const { showPrices, status, ratingLine, reviewCountLine, services, commercialNote } = site.commissions;
+---
+<Layout
+  title="Commissions — AmaDerrp (VGen Only)"
+  description="Commission AmaDerrp through VGen only (5.0 ★). Character art, illustrations, and custom requests — clear expectations, commercial licensing info, and no DM bookings."
+>
+  <section aria-labelledby="commissions-heading">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <span class="eyebrow" style="margin-bottom:0">✨ Commissions · {status}</span>
+      <span class="pill burgundy">{ratingLine} · {reviewCountLine}</span>
+    </div>
+
+    <h1 id="commissions-heading">Commissions</h1>
+    <p class="lede">
+      Thank you for wanting to support my art.
+    </p>
+    <p>
+      To keep requests, details, updates, and expectations in one place, I handle commissions through
+      <strong>VGen only</strong>.
+    </p>
+
+    <div class="cta-row">
+      <a class="cta" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+        <SocialIcon platform="vgen" size={19} />
+        <span>View commissions on VGen</span>
+      </a>
+    </div>
+  </section>
+
+  <CrystalDivider />
+
+  <section class="grid-2" aria-label="Commission policies and expectations">
+    <article class="card crystal-card burgundy-top">
+      <span class="pill burgundy">Booking Policy</span>
+      <h2 style="margin-top:10px">Please use VGen, not DMs</h2>
+      <p>
+        I don’t take commission requests through DMs.
+      </p>
+      <p>
+        That isn’t meant to make things less friendly — it just means nobody has to dig through messages, wonder
+        whether a request was officially accepted, or keep track of important project details across several places.
+      </p>
+      <p style="margin-bottom:0">
+        If you’d like to commission me, VGen is the place to start.
+      </p>
+    </article>
+
+    <article class="card crystal-card">
+      <span class="pill">Scope &amp; Listings</span>
+      <h2 style="margin-top:10px">What you can expect</h2>
+      <p>
+        The exact options available may change over time, so VGen is the current source for what I’m accepting.
+      </p>
+      <p style="margin-bottom:0">
+        Please read the listing for the service you’re interested in before submitting your request. That’s where the
+        current scope, availability, and other project details belong.
+      </p>
+    </article>
+  </section>
+
+  <section aria-labelledby="services-heading">
+    <div class="section-head">
+      <div>
+        <span class="pill">{ratingLine}</span>
+        <h2 id="services-heading" style="margin-top:8px">Commission services</h2>
+      </div>
+      <a href={socialByKey.vgen.url} target="_blank" rel="noopener">See active listings on VGen →</a>
+    </div>
+
+    <div class="grid">
+      {services.map((service) => (
+        <article class="card crystal-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <h3 style="margin:0">{service.name}</h3>
+            {showPrices ? (
+              <span class="pill burgundy">from {service.priceFrom}</span>
+            ) : (
+              <span class="pill">See VGen listing</span>
+            )}
+          </div>
+          <p class="muted" style="margin-bottom:0">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CrystalDivider />
+
+  <section class="grid-2" aria-label="Licensing and boundaries">
+    <article class="card crystal-card forest-top">
+      <span class="pill forest">Usage Rights</span>
+      <h2 style="margin-top:10px">Personal and commercial use</h2>
+      <p>
+        {commercialNote}
+      </p>
+      <p style="margin-bottom:0">
+        If you’re unsure whether your intended use counts as commercial, include that context in your VGen request so
+        it can be handled clearly from the beginning.
+      </p>
+    </article>
+
+    <article class="card crystal-card burgundy-top">
+      <span class="pill burgundy">Clear Boundaries</span>
+      <h2 style="margin-top:10px">A small boundary that helps a lot</h2>
+      <p>
+        Please don’t send a DM asking for a commission quote, slot, or exception.
+      </p>
+      <p style="margin-bottom:0">
+        Keeping commissions on VGen makes the process calmer and clearer for both of us — and leaves DMs free to be DMs.
+      </p>
+    </article>
+  </section>
+
+  <section aria-label="Bottom VGen call to action">
+    <div class="callout burgundy" style="text-align:center">
+      <span class="pill burgundy">{ratingLine} · {status}</span>
+      <h2 style="margin-top:10px;margin-bottom:8px">Ready to start a request?</h2>
+      <p style="max-width:580px;margin:0 auto 18px">
+        For current availability, exact scope, and final details, use the active VGen listings.
+      </p>
+      <div class="cta-row" style="justify-content:center;margin-top:0">
+        <a class="cta" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+          <SocialIcon platform="vgen" size={19} />
+          <span>Go to AmaDerrp on VGen</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

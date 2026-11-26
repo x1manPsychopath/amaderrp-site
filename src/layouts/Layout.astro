@@ -1,0 +1,140 @@
+---
+import '../styles/tokens.css';
+import { site } from '../data/site';
+import { socials, socialByKey } from '../data/socials';
+import SocialIcon from '../components/SocialIcon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = site.defaultTitle,
+  description = `${site.headline} ${site.oneLiner}`,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://amaderrp-site.pages.dev');
+const ogImageURL = new URL(site.characterImage.src, Astro.site ?? 'https://amaderrp-site.pages.dev');
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Gallery', href: '/gallery' },
+  { label: 'Commissions', href: '/commissions' },
+  { label: 'Schedule', href: '/schedule' },
+  { label: 'Links', href: '/links' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL.toString()} />
+  <link rel="icon" type="image/png" href={site.characterImage.src} />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalURL.toString()} />
+  <meta property="og:image" content={ogImageURL.toString()} />
+  <meta property="og:image:alt" content={site.characterImage.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageURL.toString()} />
+
+  <!-- Fonts: Baloo 2 (headings) & Nunito (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="schedule-strip" role="region" aria-label="Live stream schedule summary">
+    <div class="wrap schedule-strip-in">
+      <span class="strip-badge">
+        <span class="firefly-dot" aria-hidden="true"></span>
+        <span>Live Streams: <strong>{site.schedule.strip}</strong> ({site.schedule.timezone})</span>
+      </span>
+      <div class="strip-links">
+        <a href={socialByKey.twitch.url} target="_blank" rel="noopener">Watch on Twitch →</a>
+        <a href={socialByKey.vgen.url} target="_blank" rel="noopener">Commissions on VGen ({site.commissions.status}) →</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="/" aria-label="AmaDerrp Home">
+        <span class="brand-crystal" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 20,12 12,22 4,12" fill="#BFEAF2" stroke="#3ED598" stroke-width="1.8" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">{site.name}</span>
+        <span class="brand-tag">Art Gloop</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        {navItems.map((item) => {
+          const isCurrent = currentPath === item.href;
+          return (
+            <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+  </header>
+
+  <div class="forest-frame">
+    <main id="main-content" class="cream-canvas">
+      <slot />
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand-name" href="/">{site.name}</a>
+          <p class="footer-copy">
+            <strong>{site.community.name}</strong> · {site.headline}<br />
+            Streams: <strong>{site.schedule.strip}</strong> ({site.schedule.timezone})
+          </p>
+          <span class="footer-discord">{site.community.discordNotice}</span>
+        </div>
+
+        <div>
+          <p class="footer-copy" style="font-weight:800;margin-bottom:10px;color:var(--v3-ice)">
+            Find {site.shortName} across the woods:
+          </p>
+          <div class="footer-socials">
+            {socials.map((s) => (
+              <a class="footer-social-link" href={s.url} target="_blank" rel="noopener">
+                <SocialIcon platform={s.key} size={17} />
+                <span>{s.platform}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {new Date().getFullYear()} {site.name}. Commissions via <a href={socialByKey.vgen.url} target="_blank" rel="noopener">VGen only</a>.</span>
+        <span>
+          Also in this house: <a href={site.householdCrossPromo.url} target="_blank" rel="noopener">{site.householdCrossPromo.name}</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

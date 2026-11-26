@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CharacterCard from '../components/CharacterCard.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { site } from '../data/site';
+import { socialByKey } from '../data/socials';
+---
+<Layout
+  title="About Ama — AmaDerrp & Art Gloop"
+  description="Meet AmaDerrp (she/her): digital artist, cozy art streamer, creator of cryptid journals, and host of the Art Gloop community and Goose (!honk)."
+>
+  <section class="hero-split" aria-labelledby="about-heading">
+    <div class="hero-copy">
+      <span class="eyebrow">🎨 Meet the Artist</span>
+      <h1 id="about-heading">About Ama</h1>
+      <p class="lede">
+        Hi! I’m <strong>{site.name}</strong> ({site.pronouns}).
+      </p>
+      <p>
+        I make art, stream with a wonderfully weird community, and have a soft spot for cozy worlds, cryptids,
+        colourful characters, and creative ideas that get just a little bit out of hand.
+      </p>
+      <p>
+        This site is home to my artwork, stream schedule, commission info, and assorted bits of
+        <strong>{site.community.name}</strong> history.
+      </p>
+      <p class="bio-quote">
+        “{site.linktreeBio}”
+      </p>
+    </div>
+
+    <CharacterCard priority={true} caption="AmaDerrp · v3 Character Sheet" />
+  </section>
+
+  <CrystalDivider />
+
+  <section class="grid-2" aria-label="Ama's art and community">
+    <article class="card crystal-card">
+      <span class="pill">Illustration &amp; Design</span>
+      <h2 style="margin-top:10px">The art</h2>
+      <p>
+        My work can wander in a lot of directions: finished illustrations, personal pieces, commissions,
+        cryptid-journal ideas, creative challenges, and stream or emote assets.
+      </p>
+      <p>
+        The common thread is making things that feel fun to create and fun to share.
+      </p>
+      <p style="margin-bottom:0">
+        Some days that means settling into a piece and seeing where it goes. Other days it means opening the door to a
+        new creature, a strange little story, or an idea that absolutely did not start out this complicated.
+      </p>
+    </article>
+
+    <article class="card crystal-card forest-top">
+      <span class="pill forest">Community</span>
+      <h2 style="margin-top:10px">{site.community.name}</h2>
+      <p>
+        <strong>{site.community.name}</strong> is the community that has grown around the streams and the art.
+      </p>
+      <p>
+        It’s a place for people who like creating things, cheering each other on, embracing a bit of weirdness, and
+        enjoying the kind of jokes that make perfect sense once you’ve been here for a while.
+      </p>
+      <p style="margin-bottom:0">
+        You do not need to be an artist to belong. Showing up, chatting, lurking, laughing, and being part of the
+        atmosphere all count.
+      </p>
+    </article>
+  </section>
+
+  <section class="grid-2" aria-label="The Goose and v3 Character Design">
+    <article class="card crystal-card burgundy-top">
+      <span class="pill burgundy">🪿 Stream Lore</span>
+      <h2 style="margin-top:10px">And then there’s Goose</h2>
+      <p>
+        Goose is part mascot, part accomplice, and part ongoing situation.
+      </p>
+      <p>
+        If you know, you know.
+      </p>
+      <p style="margin-bottom:0">
+        If you don’t know yet, <code>{site.community.gooseCommand}</code> in Twitch chat is a reasonable place to begin.
+      </p>
+    </article>
+
+    <article class="card crystal-card">
+      <span class="pill">Character Motif</span>
+      <h2 style="margin-top:10px">The v3 look</h2>
+      <p>
+        Ama’s v3 character pairs long aqua-mint hair (with pale-green braid tips and magenta-purple eyes) with a
+        deep-teal studded jacket, pale ice-blue ruffled top, front-laced black corset, and burgundy belts.
+      </p>
+      <p style="margin-bottom:0">
+        Her signature motif is the jagged ice-crystal trim along her jacket sleeves, hem, and boots — echoed across
+        this site’s crystal dividers and forest-and-cream frame.
+      </p>
+    </article>
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="say-hi-heading">
+    <div class="callout">
+      <h2 id="say-hi-heading" style="margin-top:0">Come say hi</h2>
+      <p>
+        You can usually find me live on <strong>Tuesday, Thursday, and Sunday from 5–10 PM ET</strong> ({site.schedule.timezone}).
+      </p>
+      <p>
+        <strong>{site.community.discordNotice}</strong>
+      </p>
+      <p>
+        And if you’re here because you’d like to commission me, please use VGen rather than sending a DM.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href={socialByKey.twitch.url} target="_blank" rel="noopener">
+          <SocialIcon platform="twitch" size={18} />
+          <span>Watch on Twitch</span>
+        </a>
+        <a class="cta secondary" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+          <SocialIcon platform="vgen" size={18} />
+          <span>Commissions on VGen</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

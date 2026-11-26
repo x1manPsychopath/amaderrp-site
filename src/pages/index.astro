@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CharacterCard from '../components/CharacterCard.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { site } from '../data/site';
+import { socials, socialByKey } from '../data/socials';
+import { getCollection } from 'astro:content';
+
+const publishedArtworks = (await getCollection('artworks', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+const previewArtworks = publishedArtworks.slice(0, 3);
+---
+<Layout
+  title="AmaDerrp — Cozy Art, Cryptid Journals & Goose Chaos"
+  description="Welcome to AmaDerrp's corner of the woods: cozy art streams, character design, cryptid journals, Art Gloop community, and commissions via VGen."
+>
+  <section class="hero-split" aria-labelledby="hero-heading">
+    <div class="hero-copy">
+      <span class="eyebrow">🪿 {site.eyebrow}</span>
+      <h1 id="hero-heading">{site.headline}</h1>
+      <p class="bio-quote">“{site.linktreeBio}”</p>
+      <p class="lede">
+        Welcome to Ama’s little corner of the woods — a cozy place for making art, collecting strange creatures,
+        getting distracted by Goose, and hanging out with a wonderfully weird community.
+      </p>
+      <p>
+        Around here, things can be soft, spooky, silly, colourful, or all four at once. You might find a new piece
+        taking shape, a page from a cryptid journal, a creative challenge, or whatever delightful nonsense Goose has
+        decided to contribute.
+      </p>
+      <p class="muted">
+        Whether you’ve been part of <strong>{site.community.name}</strong> for ages or you’ve just wandered in: hi. Grab a comfy spot.
+      </p>
+      <div class="cta-row">
+        <a class="cta" href={socialByKey.twitch.url} target="_blank" rel="noopener">
+          <SocialIcon platform="twitch" size={19} />
+          <span>Watch on Twitch</span>
+        </a>
+        <a class="cta secondary" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+          <SocialIcon platform="vgen" size={19} />
+          <span>Commissions on VGen</span>
+        </a>
+      </div>
+    </div>
+
+    <CharacterCard priority={true} caption="AmaDerrp · Artist & Streamer" />
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="schedule-heading">
+    <div class="section-head">
+      <div>
+        <span class="pill forest">Live on Twitch · {site.schedule.timezone}</span>
+        <h2 id="schedule-heading" style="margin-top:8px">Come hang out live</h2>
+      </div>
+      <a href="/schedule">Full schedule &amp; stream info →</a>
+    </div>
+    <p>
+      Ama streams Tuesday, Thursday, and Sunday from <strong>5–10 PM ET</strong> ({site.schedule.timezone}).
+    </p>
+    <div class="grid">
+      {site.schedule.standingNights.map((night) => (
+        <article class={`card crystal-card ${night.cadence === 'Flex' ? 'burgundy-top' : ''}`}>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+            <span class="day">{night.day} {night.mark}</span>
+            <span class={`pill ${night.cadence === 'Flex' ? 'burgundy' : ''}`}>
+              {night.category} · {night.cadence}
+            </span>
+          </div>
+          <h3 style="margin-bottom:6px">{night.title}</h3>
+          <p style="margin-bottom:10px">{night.summary}</p>
+          <p class="time" style="margin:0">{night.time}</p>
+        </article>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:14px;margin-bottom:0">
+      {site.schedule.saturdayRule}
+    </p>
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="gallery-heading">
+    <div class="section-head">
+      <div>
+        <span class="pill">Portfolio &amp; Sketchbook</span>
+        <h2 id="gallery-heading" style="margin-top:8px">From the gallery</h2>
+      </div>
+      <a href="/gallery">Explore the gallery →</a>
+    </div>
+    <p>
+      This space features a rotating peek at Ama’s latest artwork, including personal pieces, commissions,
+      cryptid-journal work, challenges, and stream assets.
+    </p>
+
+    {previewArtworks.length > 0 ? (
+      <div class="grid">
+        {previewArtworks.map((art) => (
+          <article class="card crystal-card">
+            <img
+              src={art.data.image}
+              alt={art.data.alt}
+              width="600"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:auto;border-radius:12px;margin-bottom:12px;display:block"
+            />
+            <span class="pill">{art.data.kind}</span>
+            <h3 style="margin-top:8px">{art.data.title}</h3>
+            {art.data.blurb && <p class="muted" style="margin-bottom:0">{art.data.blurb}</p>}
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="callout">
+        <h3 style="margin-top:0">Gallery coming soon — see Instagram / VGen for recent work</h3>
+        <p>
+          Come back whenever you need a little more art, a little more forest, or a little more goose. While Ama curates
+          finished pieces for this archive, you can browse her recent illustrations and commission examples directly on
+          Instagram and VGen.
+        </p>
+        <div class="cta-row" style="margin-top:14px">
+          <a class="cta" href={socialByKey.instagram.url} target="_blank" rel="noopener">
+            <SocialIcon platform="instagram" size={18} />
+            <span>Recent art on Instagram</span>
+          </a>
+          <a class="cta secondary" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+            <SocialIcon platform="vgen" size={18} />
+            <span>Portfolio &amp; listings on VGen</span>
+          </a>
+          <a href="/gallery" style="margin-left:6px">View gallery categories →</a>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <CrystalDivider />
+
+  <section class="grid-2" aria-label="Commissions and Art Gloop Community">
+    <article class="card crystal-card burgundy-top">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="pill burgundy">VGen Only · {site.commissions.status}</span>
+        <span class="pill">{site.commissions.ratingLine}</span>
+      </div>
+      <h2>Looking for a commission?</h2>
+      <p>
+        Commissions are handled through <strong>VGen</strong> so everything stays organized and clear for everybody.
+      </p>
+      <p class="muted">
+        Please don’t send commission requests by DM. VGen keeps project details, slots, and updates in one calm place.
+      </p>
+      <div class="cta-row" style="margin-top:16px">
+        <a class="cta" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+          <SocialIcon platform="vgen" size={18} />
+          <span>See commissions on VGen</span>
+        </a>
+        <a href="/commissions">Commission guidelines →</a>
+      </div>
+    </article>
+
+    <article class="card crystal-card forest-top">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <span class="pill forest">Community · {site.community.name}</span>
+        <span class="pill wood"><code>{site.community.gooseCommand}</code></span>
+      </div>
+      <h2>Welcome to {site.community.name}</h2>
+      <p>
+        {site.community.name} is the community around the art, streams, cryptids, chaos, and all the little in-jokes
+        that grow along the way — announcements, drawing requests, sharing, and the home of the Almighty Goose.
+      </p>
+      <p>
+        Expect cozy creativity, enthusiastic weirdness, and the occasional <code>{site.community.gooseCommand}</code>.
+      </p>
+      <p class="bio-quote" style="margin-bottom:0">
+        {site.community.discordNotice}
+      </p>
+    </article>
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="socials-heading">
+    <div class="section-head">
+      <div>
+        <span class="pill">All Official Links</span>
+        <h2 id="socials-heading" style="margin-top:8px">Find Ama across the web</h2>
+      </div>
+      <a href="/links">Open compact /links hub →</a>
+    </div>
+    <div class="social-grid">
+      {socials.map((s) => (
+        <a class="social-pill-card" href={s.url} target="_blank" rel="noopener">
+          <span class="social-icon-box">
+            <SocialIcon platform={s.key} size={21} />
+          </span>
+          <span class="social-meta">
+            <span class="social-label">{s.label}</span>
+            <span class="social-handle">{s.handle}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

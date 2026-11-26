@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { artworkKinds } from '../content/config';
+import { socialByKey } from '../data/socials';
+import { getCollection } from 'astro:content';
+
+// Only non-draft artworks are published to the live gallery (§4.3 hard rule).
+// Never publish a placeholder image, stock image, or invented artwork.
+const artworks = (await getCollection('artworks', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+---
+<Layout
+  title="Gallery — AmaDerrp Artwork & Cryptid Journals"
+  description="Browse AmaDerrp's digital artwork archive: commissions, personal illustrations, cryptid journals, creative challenges, and stream emotes/assets."
+>
+  <section aria-labelledby="gallery-title">
+    <span class="eyebrow">🎨 Art Archive</span>
+    <h1 id="gallery-title">Gallery</h1>
+    <p class="lede">
+      Finished illustrations, personal pieces, commissions, cryptid-journal pages, creative challenges, and stream or
+      emote assets — sorted newest first.
+    </p>
+
+    <div class="filter-bar" role="toolbar" aria-label="Filter artworks by category">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+        All ({artworks.length})
+      </button>
+      {artworkKinds.map((kind) => {
+        const count = artworks.filter((a) => a.data.kind === kind).length;
+        return (
+          <button type="button" class="filter-btn" data-filter={kind} aria-pressed="false">
+            {kind} ({count})
+          </button>
+        );
+      })}
+    </div>
+
+    {artworks.length > 0 ? (
+      <div class="grid" id="gallery-grid">
+        {artworks.map((piece) => (
+          <article class="card crystal-card" data-kind={piece.data.kind}>
+            <img
+              src={piece.data.image}
+              alt={piece.data.alt}
+              width="600"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              style="width:100%;height:auto;border-radius:12px;margin-bottom:14px;display:block"
+            />
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="pill">{piece.data.kind}</span>
+              {piece.data.commissioned && <span class="pill burgundy">Commissioned</span>}
+            </div>
+            <h2 style="font-size:1.35rem;margin-bottom:6px">{piece.data.title}</h2>
+            {piece.data.blurb && <p class="muted" style="margin-bottom:10px">{piece.data.blurb}</p>}
+            <p class="time" style="margin:0">
+              {piece.data.publishDate.toISOString().slice(0, 10)}
+            </p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="callout" id="gallery-coming-soon">
+        <span class="pill burgundy">Archive Curation in Progress</span>
+        <h2 style="margin-top:10px">Gallery coming soon — see Instagram / VGen for recent work</h2>
+        <p>
+          Ama’s on-site gallery collection is wired and ready for her curated web exports across all five categories
+          (<strong>Commission</strong>, <strong>Personal</strong>, <strong>Cryptid Journal</strong>,
+          <strong>Challenge</strong>, and <strong>Emote / Asset</strong>) — with zero placeholder or fake artwork published.
+        </p>
+        <p>
+          In the meantime, see her latest finished pieces, reels, and commission samples directly on Instagram and VGen:
+        </p>
+        <div class="cta-row">
+          <a class="cta" href={socialByKey.instagram.url} target="_blank" rel="noopener">
+            <SocialIcon platform="instagram" size={19} />
+            <span>Check out Ama's Instagram</span>
+          </a>
+          <a class="cta secondary" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+            <SocialIcon platform="vgen" size={19} />
+            <span>Check out my VGen / Commissions</span>
+          </a>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="commission-cta-heading">
+    <div class="card crystal-card burgundy-top">
+      <h2 id="commission-cta-heading" style="margin-top:0">Want a custom piece of your own?</h2>
+      <p style="margin-bottom:14px">
+        All commission inquiries, slots, and current service listings live on VGen. Please use VGen rather than sending a DM.
+      </p>
+      <div class="cta-row" style="margin-top:0">
+        <a class="cta" href={socialByKey.vgen.url} target="_blank" rel="noopener">
+          <SocialIcon platform="vgen" size={18} />
+          <span>View commissions on VGen</span>
+        </a>
+        <a href="/commissions">Read commission guidelines →</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#gallery-grid [data-kind]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        cards.forEach((card) => {
+          const kind = card.getAttribute('data-kind');
+          card.style.display = filter === 'all' || kind === filter ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Layout>

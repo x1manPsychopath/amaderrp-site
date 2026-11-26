@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CrystalDivider from '../components/CrystalDivider.astro';
+import SocialIcon from '../components/SocialIcon.astro';
+import { site } from '../data/site';
+import { socialByKey } from '../data/socials';
+import { getCollection } from 'astro:content';
+
+const weeks = (await getCollection('streamWeeks')).sort(
+  (a, b) => b.data.weekOf.valueOf() - a.data.weekOf.valueOf()
+);
+const currentWeek = weeks[0];
+
+const videos = (await getCollection('videos')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+---
+<Layout
+  title="Stream Schedule — AmaDerrp (Tue / Thu / Sun · 5–10 PM ET)"
+  description="AmaDerrp's standing Twitch stream schedule: Adventure Tuesday, Thursday Flex, and Art n Goose Shenanigans on Sundays from 5:00–10:00 PM ET (America/New_York)."
+>
+  <section aria-labelledby="schedule-page-heading">
+    <span class="eyebrow">🪿 Live on Twitch · {site.schedule.timezone}</span>
+    <h1 id="schedule-page-heading">Stream Schedule</h1>
+    <p class="lede">
+      Come hang out with Ama and <strong>{site.community.name}</strong> three nights a week.
+    </p>
+    <p>
+      <strong>All regular streams run from 5:00–10:00 PM ET</strong> ({site.schedule.timezoneLabel}).
+    </p>
+    <div class="cta-row">
+      <a class="cta" href={socialByKey.twitch.url} target="_blank" rel="noopener">
+        <SocialIcon platform="twitch" size={19} />
+        <span>Watch AmaDerrp on Twitch</span>
+      </a>
+    </div>
+  </section>
+
+  <CrystalDivider />
+
+  <section aria-labelledby="standing-nights-heading">
+    <div class="section-head">
+      <div>
+        <span class="pill forest">Standing Pattern · {site.schedule.strip}</span>
+        <h2 id="standing-nights-heading" style="margin-top:8px">Weekly stream nights</h2>
+      </div>
+    </div>
+
+    <div class="grid">
+      {site.schedule.standingNights.map((night) => (
+        <article class={`card crystal-card ${night.cadence === 'Flex' ? 'burgundy-top' : ''}`}>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+            <span class="day">{night.day} {night.mark}</span>
+            <span class={`pill ${night.cadence === 'Flex' ? 'burgundy' : ''}`}>
+              {night.category} · {night.cadence}
+            </span>
+          </div>
+          <h3 style="margin-bottom:8px">
+            {night.day === 'Tuesday' ? 'Art — Adventure Tuesday' : night.day === 'Thursday' ? 'Flex Night' : 'Art n Goose Shenanigans'}
+          </h3>
+          <p>{night.summary}</p>
+          <p class="muted">{night.detail}</p>
+          <p class="time" style="margin:0">{night.time} ({site.schedule.timezone})</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="callout forest" style="margin-top:22px">
+      <strong>Protected family time:</strong> {site.schedule.saturdayRule} Times are <strong>5–10 PM ET</strong> ({site.schedule.timezone}) unless a specific week says otherwise.
+    </div>
+  </section>
+
+  {currentWeek && (
+    <section aria-labelledby="current-week-heading">
+      <div class="card crystal-card">
+        <span class="pill">From the Calendar</span>
+        <h2 id="current-week-heading" style="margin-top:10px">
+          Current stream week ({currentWeek.data.weekOf.toISOString().slice(0, 10)})
+        </h2>
+        <ul style="margin:0 0 12px;padding-left:20px">
+          {currentWeek.data.amaNights.map((night) => (
+            <li style="margin-bottom:6px;font-weight:700">{night} · 5:00–10:00 PM ET</li>
+          ))}
+        </ul>
+        <p class="muted" style="margin:0">
+          All times {site.schedule.hours} ({site.schedule.timezone}). {site.schedule.saturdayRule}
+        </p>
+      </div>
+    </section>
+  )}
+
+  <CrystalDivider />
+
+  <section class="grid-2" aria-label="Stream community perks">
+    <article class="card crystal-card">
+      <span class="pill">Stream Perks · Bits Ladder</span>
+      <h2 style="margin-top:10px">Derp doodle Bits ladder</h2>
+      <p class="muted">Stream-night Bits milestones during art streams:</p>
+      <ul style="margin:0;padding-left:20px">
+        {site.schedule.streamPerks.bitsLadder.map((row) => (
+          <li style="margin-bottom:8px">
+            <strong>{row.bits}</strong> — {row.reward}
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <article class="card crystal-card burgundy-top">
+      <span class="pill burgundy">Stream Perks · Sub Tiers</span>
+      <h2 style="margin-top:10px">Art Gloop subscriber tiers</h2>
+      <p class="muted">Twitch sub tiers in the Art Gloop woods:</p>
+      <ul style="margin:0;padding-left:20px">
+        {site.schedule.streamPerks.subTiers.map((row) => (
+          <li style="margin-bottom:8px">
+            <strong>{row.tier}:</strong> {row.perks}
+          </li>
+        ))}
+      </ul>
+    </article>
+  </section>
+
+  {videos.length > 0 && (
+    <>
+      <CrystalDivider />
+      <section aria-labelledby="vods-heading">
+        <div class="section-head">
+          <div>
+            <span class="pill">Recent Broadcasts</span>
+            <h2 id="vods-heading" style="margin-top:8px">Recent Adventure Tuesday VODs</h2>
+          </div>
+          <a href={socialByKey.twitch.url} target="_blank" rel="noopener">All videos on Twitch →</a>
+        </div>
+        <div class="grid-2">
+          {videos.map((v) => (
+            <article class="card crystal-card">
+              <span class="pill">{v.data.gameOrProject ?? v.data.platform}</span>
+              <h3 style="margin-top:10px;margin-bottom:8px">
+                <a href={v.data.url} target="_blank" rel="noopener">{v.data.title}</a>
+              </h3>
+              <p class="time" style="margin:0">
+                {v.data.platform} · {v.data.publishDate.toISOString().slice(0, 10)}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
+
+  <section aria-label="Watch live call to action">
+    <div class="callout" style="text-align:center">
+      <h2 style="margin-top:0">Watch live</h2>
+      <p>
+        Join Ama and {site.community.name} on Twitch every Tuesday, Thursday, and Sunday from <strong>5–10 PM ET</strong>.
+        {site.community.discordNotice}
+      </p>
+      <div class="cta-row" style="justify-content:center;margin-top:12px">
+        <a class="cta" href={socialByKey.twitch.url} target="_blank" rel="noopener">
+          <SocialIcon platform="twitch" size={19} />
+          <span>Watch AmaDerrp on Twitch</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
