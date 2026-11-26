@@ -14,8 +14,8 @@ const {
   description = `${site.headline} ${site.oneLiner}`,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://amaderrp-site.pages.dev');
-const ogImageURL = new URL(site.characterImage.src, Astro.site ?? 'https://amaderrp-site.pages.dev');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev');
+const ogImageURL = new URL(site.characterImage.src, Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev');
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [

@@ -36,7 +36,7 @@ export const site = {
   householdCrossPromo: {
     label: 'Also in this house: NeoDerrp',
     name: 'NeoDerrp',
-    url: 'https://neoderrp-site.pages.dev',
+    url: 'https://neoderrp-site.phillips-joshua0108.workers.dev',
   },
   schedule: {
     strip: 'Tue / Thu / Sun · 5–10 PM ET',
