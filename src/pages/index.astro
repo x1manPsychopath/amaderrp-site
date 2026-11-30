@@ -44,39 +44,41 @@ const preview = (await getCollection('artworks', ({ data }) => !data.draft))
     </div>
   </section>
   <section class="sheet home-section">
-    <div class="section-head">
-      <div>
-        <p class="kicker">Art Gloop · Live on Twitch</p>
-        <h2>In the studio</h2>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Art Gloop · Live on Twitch</p>
+          <h2>In the studio</h2>
+        </div>
+        <a class="text-link" href="/schedule/">
+          Stream schedule <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <a class="text-link" href="/schedule/">
-        Stream schedule <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <div class="nights">
-      {site.schedule.standingNights.map((night) => (
-        <article class="night">
-          <p class="kicker">{night.day}</p>
-          <h3>{night.title}</h3>
-          <p>{night.summary}</p>
-        </article>
-      ))}
-    </div>
-    <div class="section-head archive-line">
-      <div>
-        <p class="kicker">Illustration &amp; character design</p>
-        <h2>Art archive</h2>
-      </div>
-      <a class="text-link" href="/gallery/">
-        Explore the gallery <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    {preview.length > 0 && (
-      <div class="masonry">
-        {preview.map((piece, i) => (
-          <ArtworkCard piece={piece} portrait={i === 1} heading="h3" />
+      <div class="nights">
+        {site.schedule.standingNights.map((night) => (
+          <article class="night">
+            <p class="kicker">{night.day}</p>
+            <h3>{night.title}</h3>
+            <p>{night.summary}</p>
+          </article>
         ))}
       </div>
-    )}
+      <div class="section-head archive-line">
+        <div>
+          <p class="kicker">Illustration &amp; character design</p>
+          <h2>Art archive</h2>
+        </div>
+        <a class="text-link" href="/gallery/">
+          Explore the gallery <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      {preview.length > 0 && (
+        <div class="masonry">
+          {preview.map((piece, i) => (
+            <ArtworkCard piece={piece} portrait={i === 1} heading="h3" />
+          ))}
+        </div>
+      )}
+    </div>
   </section>
 </Layout>

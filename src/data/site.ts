@@ -125,8 +125,8 @@ export const site = {
   },
   characterImage: {
     src: '/ama-v3-fullbody.png',
-    width: 487,
-    height: 1024,
+    width: 1080,
+    height: 1920,
     alt: 'AmaDerrp v3 character — teal-haired artist in a deep-teal jacket with ice-crystal trim, black corset, and burgundy belts',
   },
 } as const;

@@ -100,10 +100,9 @@ const navItems = [
       id="main-content"
       class:list={[currentPath === '/' ? 'home' : 'sheet interior']}
     >
-      {currentPath !== '/' && (
-        <span class="section-wash" aria-hidden="true"></span>
-      )}
-      <slot />
+      <div class:list={[currentPath !== '/' && 'wrap']}>
+        <slot />
+      </div>
     </main>
     <footer class="site-footer">
       <div class="wrap">
@@ -163,9 +162,7 @@ const navItems = [
           });
         });
         items.forEach((item) => reveal.observe(item));
-        const layers = document.querySelectorAll<HTMLElement>(
-          '.scenery,.section-wash',
-        );
+        const layers = document.querySelectorAll<HTMLElement>('.scenery');
         const visible = new Set<HTMLElement>();
         let frame = 0;
         function paint() {

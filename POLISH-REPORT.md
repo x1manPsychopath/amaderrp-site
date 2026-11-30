@@ -88,3 +88,33 @@ The production build completed without warnings. Mobile Lighthouse used the same
 | 404 | 100 / 100 / 100 / 100 | 0 | 0.75 s |
 
 At 360px and 1440px, all seven documents had zero active animations under reduced motion, no horizontal overflow, and exactly one commission link to the canonical VGen URL. The mobile menu opened, exposed six destinations and closed with Escape. With JavaScript disabled it navigated to Gallery. An isolated build rechecked the enabled price flag against its three existing “from” values; the production build rendered “See VGen listing” in all three service rows.
+
+## Final polish (Antigravity)
+
+Visual QA and screenshot verification on November 29, 2026 (`antigravity/final-polish-2026-11-29`, branched from `d443831`). Before and after screenshots for every route at 1440px and 360px are recorded in `docs/review/final-before/` and `docs/review/final-after/`.
+
+### Defect log (found / fixed / left-and-why)
+
+| Area / Route | Found | Fixed | Left & Why |
+| --- | --- | --- | --- |
+| Hero & About character card (`/`, `/about`) | The previous `public/ama-v3-fullbody.webp` display copy was derived from the older sheet source containing the viewer's purple `ENDYB` StreamAvatars goose, a horizontal bottom guide line, and background-removal edge artifacts. A decorative `.orbit` ring outline also crossed behind the figure inside `.portrait-mat`. | Moved the operator-supplied clean full-body PNG (`1080×1920`, opaque white background, no guide lines, no branch signature, no goose) to `public/ama-v3-fullbody.png` unedited. Generated an optimized `495×880` display copy at `public/ama-v3-fullbody.webp` (37,928 bytes) whose exterior ground matches the card's paper interior (`#F7F5EF`) so the figure sits seamlessly on paper with `object-fit: contain`, no drop-shadow/glow/filter, wood arch frame intact, and deep-forest caption bar preserved. Removed the interior `.orbit` ring. | None. Original PNG (`public/ama-v3-fullbody.png`) kept completely unedited. |
+| Hero background (`/`) | `.moon-ring` rendered a 38rem faint circular ring outline and double box-shadow halo crossing behind the headline and through the arched character card. | Removed `.moon-ring` from `src/components/Forest.astro` and `src/styles/tokens.css` while preserving the fireflies and treeline silhouette. | None. |
+| "In the studio" & interior paper sections (`/`, `/about`, `/gallery`, `/commissions`, `/schedule`, `/links`, `/404`) | `.sheet` constrained its own width (`width: min(100%, 80rem)`) and `.interior` added `margin-block` and `width: min(calc(100% - 1.25rem), 76rem)`, leaving forest-deep `#152A1B` gutters exposed on both sides like a floating inset box. `.sheet` also rendered a top-right radial glare (`radial-gradient(ellipse at 95% 0%, #fff6e0, transparent 40rem)`), a 3px multicolour `.sheet::before` top line, and a diagonal `.section-wash` stripe across interior pages. | Made `.sheet` full-bleed (`width: 100%`, flat `background: var(--paper)`) edge-to-edge across all routes and placed the inner content inside `.wrap` (`width: min(100%, 80rem); margin-inline: auto; padding-inline: var(--gutter)`), matching the header, hero, and footer alignment system. Removed the radial glare, removed `.sheet::before`, and removed `.section-wash`. | None. All copy and schedule content preserved byte-for-byte. |
+| Callout, quote, and gallery notice surfaces (`/about`, `/gallery`, `/schedule`) | `.gallery-note`, `.callout`, and `.bio-quote` used an off-token two-tone gradient (`linear-gradient(120deg, #ebe4d4, #e6ece2)`). | Replaced with flat palette token `background: var(--cream)` (`#FFF6E0`) and a subtle `1px solid var(--line)` border for clean separation against `--paper` (`#F7F5EF`). | None. |
+| Secondary text & time contrast (`/schedule`, `/404`) | `.muted` and `.time` classes were referenced in `schedule.astro` and `404.astro` without explicit rules in `tokens.css`. | Wired `.muted` and `.time` to `color: var(--muted)` (`#435847`, >7:1 contrast on `#F7F5EF` paper) with `0.9rem` weight-600 styling on `.time`. | None. |
+| Gallery archive (`/gallery`) | All six artwork entries in `src/content/artworks/` have `draft: true`, so the public gallery renders the "The archive is coming soon" notice pointing to Instagram and VGen. | Verified layout, contrast, tap targets, and single VGen CTA at 1440px and 360px. | Left as honest drafts per hard rule ("Gallery stays as honest drafts until Ama approves real images"). |
+
+### Lighthouse mobile verification (after final polish)
+
+Measured with Lighthouse 13.6.0 (mobile preset, simulated throttling, headless Chrome) against the production build (`npm run build`):
+
+| Document | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home (`/`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| About (`/about/`) | 100 | 100 | 100 | 100 | 0.76 s | 0 |
+| Gallery (`/gallery/`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| Commissions (`/commissions/`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| Schedule (`/schedule/`) | 100 | 100 | 100 | 100 | 0.93 s | 0 |
+| Links (`/links/`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| 404 (`/404.html`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+

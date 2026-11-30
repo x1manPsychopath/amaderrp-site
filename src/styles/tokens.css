@@ -134,8 +134,7 @@ footer :focus-visible,
   top: 1rem;
 }
 .wrap,
-.hero-inner,
-.sheet {
+.hero-inner {
   width: min(100%, 80rem);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -347,19 +346,6 @@ footer a:hover {
   pointer-events: none;
   overflow: hidden;
 }
-.moon-ring,
-.orbit {
-  position: absolute;
-  width: 38rem;
-  aspect-ratio: 1;
-  right: 1%;
-  top: -12%;
-  border: 1px solid #e4fad92b;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 22px #deffce06,
-    0 0 0 23px #deffce17;
-}
 .treeline {
   position: absolute;
   inset: auto -2% 0;
@@ -425,19 +411,20 @@ footer a:hover {
   overflow: hidden;
   isolation: isolate;
   background: var(--paper);
-  border-radius: inherit;
+  border-radius: 8.5rem 8.5rem 0 0;
   display: grid;
   place-items: center;
-  padding: 3.2rem 0.65rem 0.4rem;
+  padding: 2.8rem 0.65rem 0.4rem;
 }
 .portrait-mat::before,
 .portrait-mat::after {
   position: absolute;
   content: "✧";
   color: var(--wood);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   left: 7%;
   top: 42%;
+  z-index: 2;
 }
 .portrait-mat::after {
   left: auto;
@@ -454,13 +441,6 @@ footer a:hover {
   mix-blend-mode: normal;
   z-index: 1;
 }
-.orbit {
-  width: 89%;
-  right: 5%;
-  top: 12%;
-  border-color: #8a5a332c;
-  box-shadow: 0 0 0 8px #8a5a3307;
-}
 .character-card figcaption {
   text-align: center;
   background: var(--forest-deep);
@@ -468,35 +448,16 @@ footer a:hover {
   margin: 0;
   padding: 0.68rem 0.25rem;
   font-size: 0.65rem;
+  border-radius: 0 0 0.35rem 0.35rem;
 }
 .sheet {
-  background:
-    radial-gradient(ellipse at 95% 0%, #fff6e0, transparent 40rem), var(--paper);
-  position: relative;
-}
-.sheet::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--wood),
-    var(--v3-crystal),
-    var(--cream),
-    var(--v3-burgundy)
-  );
-}
-.home-section {
   background: var(--paper);
+  position: relative;
+  width: 100%;
 }
 .home-section,
 .interior {
   padding-block: var(--section);
-}
-.interior {
-  margin-block: clamp(0.5rem, 2vw, 2rem);
-  width: min(calc(100% - 1.25rem), 76rem);
 }
 .interior section + section {
   margin-top: var(--section);
@@ -504,23 +465,6 @@ footer a:hover {
 .interior section:first-of-type {
   position: relative;
   isolation: isolate;
-}
-.section-wash {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  top: 0;
-  width: 30%;
-  height: 100%;
-  pointer-events: none;
-  background: linear-gradient(
-    117deg,
-    transparent 70%,
-    #79c7d61c 70% 74%,
-    transparent 74% 80%,
-    #3ed5980f 80% 83%,
-    transparent 83%
-  );
 }
 .section-head {
   align-items: end;
@@ -555,6 +499,14 @@ footer a:hover {
   border-top: 1px solid var(--line-strong);
   padding-top: 1.35rem;
 }
+.muted,
+.time {
+  color: var(--muted);
+}
+.time {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
 .night p:last-child,
 .card p:last-child {
   margin-bottom: 0;
@@ -568,8 +520,9 @@ footer a:hover {
 .gallery-note,
 .callout,
 .bio-quote {
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  background: linear-gradient(120deg, #ebe4d4, #e6ece2);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--cream);
+  border: 1px solid var(--line);
   border-radius: 0.6rem;
 }
 .gallery-note {
@@ -742,8 +695,7 @@ footer a:hover {
   .interior section:first-of-type {
     animation: enter 0.3s ease-out;
   }
-  .scenery,
-  .section-wash {
+  .scenery {
     transform: translateY(var(--shift, 0px));
   }
   .in-view .fireflies i {
@@ -866,9 +818,6 @@ footer a:hover {
 }
 .interior {
   isolation: isolate;
-}
-.section-wash {
-  height: min(25rem, 75%);
 }
 
 .sign {
