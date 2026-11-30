@@ -4,64 +4,31 @@ import SocialIcon from '../components/SocialIcon.astro';
 import { site } from '../data/site';
 import { socials } from '../data/socials';
 ---
+
 <Layout
-  title="Links — AmaDerrp Official Socials & Commissions"
-  description="All official links for AmaDerrp: Twitch art streams, VGen commissions, Ko-fi, Streamlabs tips, Instagram, Threads, TikTok, and Linktree."
+  commissionLinkInMain
+  title="Official Links — AmaDerrp"
+  description="Find AmaDerrp on Twitch, VGen, Instagram and her other official platforms."
 >
-  <section class="links-hub" aria-labelledby="links-heading">
-    <div class="links-profile">
-      <div class="avatar-crop">
-        <img
-          src={site.characterImage.src}
-          width={site.characterImage.width}
-          height={site.characterImage.height}
-          alt={site.characterImage.alt}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <span class="eyebrow" style="margin-bottom:8px">🪿 {site.community.name} · {site.schedule.strip}</span>
-      <h1 id="links-heading" style="margin-bottom:8px">{site.name}</h1>
-      <p class="lede" style="margin-bottom:6px;font-weight:700;color:var(--forest-deep)">
-        “{site.linktreeBio}”
-      </p>
-      <p class="muted" style="font-size:0.95rem;margin-bottom:0">
-        {site.oneLiner}
-      </p>
-    </div>
-
-    <div class="linktree-stack" role="list" aria-label="AmaDerrp official links">
-      {socials.map((item) => (
-        <a
-          class="linktree-card"
-          href={item.url}
-          target="_blank"
-          rel="noopener"
-          role="listitem"
-        >
-          <span class="linktree-card-left">
-            <span class="social-icon-box">
-              <SocialIcon platform={item.key} size={22} />
+  <section class="links-hub">
+    <p class="kicker">Art Gloop</p>
+    <h1>Official links</h1>
+    <p class="lede">{site.linktreeBio}</p>
+    <ul class="linktree-stack">
+      {socials.map((s) => (
+        <li>
+          <a class="linktree-card" href={s.url}>
+            <SocialIcon platform={s.key} size={24} />
+            <span>
+              <strong>
+                {s.key === 'vgen' ? 'Commission on VGen' : s.platform}
+              </strong>
+              <small>{s.handle}</small>
             </span>
-            <span class="social-meta">
-              <span class="social-label">{item.label}</span>
-              <span class="social-handle">
-                {item.platform} · {item.handle}
-                {item.badge ? ` · ${item.badge}` : ''}
-              </span>
-            </span>
-          </span>
-          <span class="linktree-card-arrow" aria-hidden="true">↗</span>
-        </a>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
       ))}
-    </div>
-
-    <div class="callout forest" style="margin-top:22px;text-align:center">
-      <strong>{site.community.name} Discord:</strong> {site.community.discordNotice}<br />
-      <span class="muted" style="font-size:0.9rem">
-        Commissions are booked via VGen only — please do not send commission requests by DM.
-      </span>
-    </div>
+    </ul>
   </section>
 </Layout>

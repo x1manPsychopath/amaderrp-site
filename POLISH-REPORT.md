@@ -1,0 +1,64 @@
+# AmaDerrp portfolio polish
+
+Local review on November 29, 2026. Branch `codex/amaderrp-polish-2026-11-29`, starting at `15c8424`. Run `npm run build` and `npm run preview` to review the static output.
+
+## What changed on each route
+
+At 360px the original schedule strip and wrapped navigation occupied the first 281px of every page. The redesigned header uses 63px. A native disclosure holds the six navigation links on mobile and keeps them usable with JavaScript disabled. The active destination has an underline and an accessible current-page state. A missing route has no active destination.
+
+| Route | Before | After |
+| --- | --- | --- |
+| Home | Schedule, commission status, social links and bordered callouts competed with the artist’s identity. Seven links on this page led to VGen. | The name and intact V3 portrait anchor a forest scene. A schedule pill and two actions sit together. The paper section introduces the three studio nights and links to the archive, with automatic previews when work is published. |
+| About | The portrait had nested borders and a separate chat-command badge. Long biography sections sat in matching boxes. | An arched wood frame and a short caption accompany Ama’s first-person introduction. Ruled columns give the art, community and character notes breathing room. |
+| Gallery | Five empty categories plus an “All” filter preceded an implementation-oriented message and repeated booking links. | The empty archive points directly to recent Instagram artwork and VGen. Published entries enable only populated filters, a responsive masonry layout, contained images with reserved dimensions and keyboard-accessible originals. Captions appear on hover or focus on desktop and inline on touch. |
+| Commissions | Six VGen links, repeated policy panels and badges made the service comparison hard to find. | One VGen action precedes three aligned service rows and concise scope and licensing notes. The existing price switch and both output strings are preserved. |
+| Schedule | The schedule appeared above the header, in the introduction, in each night and in a closing panel. Generic Thursday wording obscured its standing title. | The overview leads into the three named nights with Art category, cadence and hours. The dated calendar, Bits ladder, subscriber tiers and VOD collection remain available. |
+| Links | A zoomed crop of the full-body character acted as an avatar. Heavy boxes and repeated metadata competed with destination names. | A compact directory preserves all eight platforms in their original order. Each row has a platform icon, name, handle and one link. |
+| 404 | The shared chrome dominated the page and a recovery link included a literal route path. | The condensed header, paper surface and crystal divider frame “Lost in the woods,” with direct home and official-links actions. |
+
+## Local measurements
+
+Astro 5.18.2 built all seven pages. The final `npm run build` completed without warnings. Lighthouse 13.6.0 ran against the generated static files on loopback, using headless Chrome 156, the mobile preset, simulated throttling and a fresh Chrome process per route. These are local lab measurements.
+
+| Document | Performance | Accessibility | Best Practices | SEO | LCP | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home before | 90 | 100 | 100 | 100 | 2.85 s | 0.130 |
+| Home after | 100 | 100 | 100 | 100 | 0.76 s | 0 |
+| About | 100 | 100 | 100 | 100 | 0.79 s | 0 |
+| Gallery | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| Commissions | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| Schedule | 100 | 100 | 100 | 100 | 0.91 s | 0 |
+| Links | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+| 404 document | 100 | 100 | 100 | 100 | 0.75 s | 0 |
+
+The 404 Lighthouse row measures the directly served `/404.html` document (HTTP 200). A separate missing-path request to Astro preview returned HTTP 404 and the custom recovery page.
+
+The generated pages contain 1,464 bytes of inline JavaScript each, or 1,809 bytes on Gallery, before compression. There are no external JavaScript bundles. The original 135,114-byte PNG remains available for social previews. The portrait displayed in-page is a 34,270-byte WebP rendition. Baloo 2 is served locally with optional loading. Production dependencies and the lockfile are unchanged.
+
+## Browser and content checks
+
+- Checked all seven documents at 360px and 1440px. No horizontal overflow, broken images, missing image alt attributes, undersized visible controls or uncaught page errors were observed. Mobile menu open, six destinations, and Escape-to-close were checked on every route. With JavaScript disabled, the native menu navigated from Home to Gallery.
+- Every page rendered exactly one anchor to `https://vgen.co/amaderrp`. The retired invite token had zero matches in source, local brief and built output. “Art Gloop Discord” is plain text.
+- An isolated fixture build exercised two existing draft records against the existing local image. Verified homepage previews, category filtering, reset to All, keyboard caption access and Enter opening the image. The real collection still contains six drafts and zero published pieces.
+- The fixture also enabled the existing price flag. The three service rows rendered their original “from” strings and values. The real build rendered “See VGen listing” three times and displayed no prices.
+- At both viewport sizes, reduced motion yielded zero active animations on every route. Switching the preference during a running page cancelled reveal animations. Offscreen hero scrolling removed its activity class.
+
+## Motion and fallbacks
+
+| Effect | Implementation | Reduced motion or JavaScript unavailable |
+| --- | --- | --- |
+| Fireflies and wordmark | Six CSS lights and a slowly shifting text gradient start while the hero is observed. Leaving the viewport stops the animations. | Static lights and gradient. |
+| Parallax | One passive scroll handler schedules a transform update for visible scenery and interior section accents. Displacement is capped at 16px. | Layers stay in place. |
+| Card and gallery reveals | IntersectionObserver starts short, staggered Web Animations on entry. Initial HTML and CSS keep content visible. | Content is immediately visible. |
+| Hover and focus | Artwork and VGen buttons lift and sweep a narrow crystal highlight. Desktop captions also respond to keyboard focus. | Captions still work. Lift, sweep and animated transitions are disabled under reduced motion. CSS hover and focus also work without JavaScript. |
+| Navigation and section entry | CSS smooth scrolling and a short entrance on interior pages. | Immediate scrolling and static entry under reduced motion. |
+
+## Assets, constraints and files
+
+Only the checked-in portrait was available. Its original composition includes the viewer’s tagged goose. The entire source composition is retained within the frame. The gallery awaits approved artwork, final alt descriptions and publication by Ama. No gallery drafts were promoted, logo substituted, invite invented or service prices edited.
+
+- Shared foundation and motion — `src/styles/tokens.css`, `src/layouts/Layout.astro`, `src/data/site.ts`.
+- Portfolio components — `src/components/CharacterCard.astro`, `src/components/Forest.astro`, `src/components/ArtworkCard.astro`.
+- Routes — `src/pages/index.astro`, `about.astro`, `gallery.astro`, `commissions.astro`, `schedule.astro`, `links.astro`, `404.astro`.
+- Local assets — `public/ama-v3-fullbody.webp`, `public/crystal.svg`, `public/fonts/baloo-2-latin-wght-normal.woff2` and its accompanying `Baloo-LICENSE.txt`.
+- Review record — `POLISH-REPORT.md`. A separate untracked copy of the task brief also contained the retired invite; its literal was redacted locally and the brief was left outside the commit.

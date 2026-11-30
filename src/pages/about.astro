@@ -6,7 +6,7 @@ import SocialIcon from '../components/SocialIcon.astro';
 import { site } from '../data/site';
 import { socialByKey } from '../data/socials';
 ---
-<Layout
+<Layout commissionLinkInMain
   title="About Ama — AmaDerrp & Art Gloop"
   description="Meet AmaDerrp (she/her): digital artist, cozy art streamer, creator of cryptid journals, and host of the Art Gloop community and Goose (!honk)."
 >
@@ -119,7 +119,7 @@ import { socialByKey } from '../data/socials';
         </a>
         <a class="cta secondary" href={socialByKey.vgen.url} target="_blank" rel="noopener">
           <SocialIcon platform="vgen" size={18} />
-          <span>Commissions on VGen</span>
+          <span>Commission on VGen</span>
         </a>
       </div>
     </div>

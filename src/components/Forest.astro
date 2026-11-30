@@ -1,0 +1,20 @@
+---
+const trees = [
+  4, 9, 0, 13, 5, 18, 11, 2, 8, 16, 5, 12, 1, 8, 17, 6, 11, 2, 16, 7, 3, 13, 5,
+  10,
+];
+---
+
+<div class="scenery" aria-hidden="true">
+  <div class="moon-ring"></div>
+  <div class="treeline">
+    {trees.map((height) => (
+      <i style={`--tree:${height}`}></i>
+    ))}
+  </div>
+  <div class="fireflies">
+    {[0, 1, 2, 3, 4, 5].map((i) => (
+      <i style={`--i:${i}`}></i>
+    ))}
+  </div>
+</div>

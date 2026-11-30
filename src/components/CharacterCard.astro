@@ -1,29 +1,24 @@
 ---
 import { site } from '../data/site';
-
 interface Props {
   priority?: boolean;
   caption?: string;
 }
-
-const { priority = false, caption = 'AmaDerrp · v3 Reference' } = Astro.props;
-const { characterImage } = site;
+const { priority = false, caption = 'Character design · V3' } = Astro.props;
 ---
-<aside class="character-card" aria-label="AmaDerrp v3 character portrait">
-  <div class="character-frame-inner">
+
+<figure class="character-card">
+  <div class="portrait-mat">
+    <span class="orbit" aria-hidden="true"></span>
     <img
-      class="character-img"
-      src={characterImage.src}
-      width={characterImage.width}
-      height={characterImage.height}
-      alt={characterImage.alt}
+      src="/ama-v3-fullbody.webp"
+      width="419"
+      height="880"
+      alt={site.characterImage.alt}
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
       decoding="async"
     />
   </div>
-  <div class="character-caption">
-    <strong>{caption}</strong>
-    <span class="pill">Art Gloop · !honk</span>
-  </div>
-</aside>
+  <figcaption>{caption}</figcaption>
+</figure>

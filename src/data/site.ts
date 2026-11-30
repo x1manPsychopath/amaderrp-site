@@ -30,7 +30,7 @@ export const site = {
     name: 'Art Gloop',
     description:
       'Her Discord community for announcements, drawing requests, and sharing — home of the Almighty Goose.',
-    discordNotice: 'For Discord, ask in stream chat.',
+    discordNotice: 'Art Gloop Discord',
     gooseCommand: '!honk',
   },
   householdCrossPromo: {

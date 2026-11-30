@@ -1,21 +1,29 @@
 ---
 import '../styles/tokens.css';
 import { site } from '../data/site';
-import { socials, socialByKey } from '../data/socials';
+import { socials } from '../data/socials';
 import SocialIcon from '../components/SocialIcon.astro';
 
 interface Props {
   title?: string;
+  commissionLinkInMain?: boolean;
   description?: string;
 }
 
 const {
   title = site.defaultTitle,
+  commissionLinkInMain = false,
   description = `${site.headline} ${site.oneLiner}`,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev');
-const ogImageURL = new URL(site.characterImage.src, Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev');
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev',
+);
+const ogImageURL = new URL(
+  site.characterImage.src,
+  Astro.site ?? 'https://amaderrp-site.phillips-joshua0108.workers.dev',
+);
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [
@@ -27,114 +35,190 @@ const navItems = [
   { label: 'Links', href: '/links' },
 ];
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title}</title>
-  <meta name="description" content={description} />
-  <link rel="canonical" href={canonicalURL.toString()} />
-  <link rel="icon" type="image/png" href={site.characterImage.src} />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.toString()} />
+    <link rel="icon" type="image/svg+xml" href="/crystal.svg" />
 
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content={site.name} />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
-  <meta property="og:url" content={canonicalURL.toString()} />
-  <meta property="og:image" content={ogImageURL.toString()} />
-  <meta property="og:image:alt" content={site.characterImage.alt} />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={ogImageURL.toString()} />
-
-  <!-- Fonts: Baloo 2 (headings) & Nunito (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <div class="schedule-strip" role="region" aria-label="Live stream schedule summary">
-    <div class="wrap schedule-strip-in">
-      <span class="strip-badge">
-        <span class="firefly-dot" aria-hidden="true"></span>
-        <span>Live Streams: <strong>{site.schedule.strip}</strong> ({site.schedule.timezone})</span>
-      </span>
-      <div class="strip-links">
-        <a href={socialByKey.twitch.url} target="_blank" rel="noopener">Watch on Twitch →</a>
-        <a href={socialByKey.vgen.url} target="_blank" rel="noopener">Commissions on VGen ({site.commissions.status}) →</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="site-header">
-    <div class="wrap header-in">
-      <a class="brand" href="/" aria-label="AmaDerrp Home">
-        <span class="brand-crystal" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <polygon points="12,2 20,12 12,22 4,12" fill="#BFEAF2" stroke="#3ED598" stroke-width="1.8" />
-          </svg>
-        </span>
-        <span class="brand-wordmark">{site.name}</span>
-        <span class="brand-tag">Art Gloop</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        {navItems.map((item) => {
-          const isCurrent = currentPath === item.href;
-          return (
-            <a href={item.href} aria-current={isCurrent ? 'page' : undefined}>
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:image" content={ogImageURL.toString()} />
+    <meta property="og:image:alt" content={site.characterImage.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.toString()} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="brand" href="/" aria-label="AmaDerrp home">
+          <img src="/crystal.svg" width="31" height="36" alt="" />
+          {site.name}
+        </a>
+        <nav class="desktop-nav" aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
               {item.label}
             </a>
-          );
-        })}
-      </nav>
-    </div>
-  </header>
-
-  <div class="forest-frame">
-    <main id="main-content" class="cream-canvas">
-      <slot />
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a class="footer-brand-name" href="/">{site.name}</a>
-          <p class="footer-copy">
-            <strong>{site.community.name}</strong> · {site.headline}<br />
-            Streams: <strong>{site.schedule.strip}</strong> ({site.schedule.timezone})
-          </p>
-          <span class="footer-discord">{site.community.discordNotice}</span>
-        </div>
-
-        <div>
-          <p class="footer-copy" style="font-weight:800;margin-bottom:10px;color:var(--v3-ice)">
-            Find {site.shortName} across the woods:
-          </p>
-          <div class="footer-socials">
-            {socials.map((s) => (
-              <a class="footer-social-link" href={s.url} target="_blank" rel="noopener">
-                <SocialIcon platform={s.key} size={17} />
-                <span>{s.platform}</span>
+          ))}
+        </nav>
+        <details class="mobile-menu">
+          <summary>
+            Menu <span aria-hidden="true">☰</span>
+          </summary>
+          <nav aria-label="Primary">
+            {navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                {item.label}
               </a>
             ))}
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main
+      id="main-content"
+      class:list={[currentPath === '/' ? 'home' : 'sheet interior']}
+    >
+      {currentPath !== '/' && (
+        <span class="section-wash" aria-hidden="true"></span>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/">
+              {site.name}
+            </a>
+            <p>{site.community.discordNotice}</p>
           </div>
+          <nav aria-label="Social platforms">
+            {socials
+              .filter((s) => s.key !== 'vgen' || !commissionLinkInMain)
+              .map((s) => (
+                <a href={s.url}>
+                  <SocialIcon platform={s.key} size={16} />
+                  {s.key === 'vgen' ? 'Commission on VGen' : s.platform}
+                </a>
+              ))}
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} {site.name}
+          </span>
+          <a href={site.householdCrossPromo.url}>
+            {site.householdCrossPromo.label} ↗
+          </a>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <span>© {new Date().getFullYear()} {site.name}. Commissions via <a href={socialByKey.vgen.url} target="_blank" rel="noopener">VGen only</a>.</span>
-        <span>
-          Also in this house: <a href={site.householdCrossPromo.url} target="_blank" rel="noopener">{site.householdCrossPromo.name}</a>
-        </span>
-      </div>
-    </div>
-  </footer>
-</body>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu?.open) {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+      const preference = matchMedia('(prefers-reduced-motion: no-preference)');
+      function startMotion() {
+        if (!preference.matches || !('IntersectionObserver' in window)) return;
+        const items = document.querySelectorAll<HTMLElement>(
+          '.night,.card,.artwork,.linktree-card',
+        );
+        const reveal = new IntersectionObserver((entries) => {
+          entries.forEach(({ target, isIntersecting }, i) => {
+            if (!isIntersecting) return;
+            target.animate(
+              [
+                { opacity: 0.45, transform: 'translateY(9px)' },
+                { opacity: 1, transform: 'none' },
+              ],
+              { duration: 350, delay: Math.min(i, 3) * 45, easing: 'ease-out' },
+            );
+            reveal.unobserve(target);
+          });
+        });
+        items.forEach((item) => reveal.observe(item));
+        const layers = document.querySelectorAll<HTMLElement>(
+          '.scenery,.section-wash',
+        );
+        const visible = new Set<HTMLElement>();
+        let frame = 0;
+        function paint() {
+          frame = 0;
+          visible.forEach((el) =>
+            el.style.setProperty(
+              '--shift',
+              Math.max(
+                -16,
+                Math.min(
+                  16,
+                  -el.parentElement!.getBoundingClientRect().top * 0.055,
+                ),
+              ) + 'px',
+            ),
+          );
+        }
+        function scroll() {
+          if (visible.size && !frame) frame = requestAnimationFrame(paint);
+        }
+        const observer = new IntersectionObserver((entries) =>
+          entries.forEach(({ target, isIntersecting }) => {
+            const layer = target as HTMLElement;
+            if (isIntersecting) visible.add(layer);
+            else visible.delete(layer);
+            layer.classList.toggle('in-view', isIntersecting);
+            scroll();
+          }),
+        );
+        layers.forEach((el) => observer.observe(el));
+        window.addEventListener('scroll', scroll, { passive: true });
+        preference.addEventListener(
+          'change',
+          () => {
+            observer.disconnect();
+            reveal.disconnect();
+            cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', scroll);
+            layers.forEach((el) => {
+              el.classList.remove('in-view');
+              el.style.removeProperty('--shift');
+            });
+            items.forEach((el) =>
+              el.getAnimations().forEach((a) => a.cancel()),
+            );
+          },
+          { once: true },
+        );
+      }
+      startMotion();
+      preference.addEventListener('change', (event) => {
+        if (event.matches) startMotion();
+      });
+    </script>
+  </body>
 </html>

@@ -50,13 +50,13 @@ const videos = (await getCollection('videos')).sort(
       {site.schedule.standingNights.map((night) => (
         <article class={`card crystal-card ${night.cadence === 'Flex' ? 'burgundy-top' : ''}`}>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
-            <span class="day">{night.day} {night.mark}</span>
+            <span class="day">{night.day}</span>
             <span class={`pill ${night.cadence === 'Flex' ? 'burgundy' : ''}`}>
               {night.category} · {night.cadence}
             </span>
           </div>
           <h3 style="margin-bottom:8px">
-            {night.day === 'Tuesday' ? 'Art — Adventure Tuesday' : night.day === 'Thursday' ? 'Flex Night' : 'Art n Goose Shenanigans'}
+            {night.title}
           </h3>
           <p>{night.summary}</p>
           <p class="muted">{night.detail}</p>
@@ -66,7 +66,7 @@ const videos = (await getCollection('videos')).sort(
     </div>
 
     <div class="callout forest" style="margin-top:22px">
-      <strong>Protected family time:</strong> {site.schedule.saturdayRule} Times are <strong>5–10 PM ET</strong> ({site.schedule.timezone}) unless a specific week says otherwise.
+      {site.schedule.saturdayRule} Times are <strong>5–10 PM ET</strong> ({site.schedule.timezone}) unless a specific week says otherwise.
     </div>
   </section>
 
@@ -75,7 +75,7 @@ const videos = (await getCollection('videos')).sort(
       <div class="card crystal-card">
         <span class="pill">From the Calendar</span>
         <h2 id="current-week-heading" style="margin-top:10px">
-          Current stream week ({currentWeek.data.weekOf.toISOString().slice(0, 10)})
+          Stream week ({currentWeek.data.weekOf.toISOString().slice(0, 10)})
         </h2>
         <ul style="margin:0 0 12px;padding-left:20px">
           {currentWeek.data.amaNights.map((night) => (
@@ -147,19 +147,4 @@ const videos = (await getCollection('videos')).sort(
     </>
   )}
 
-  <section aria-label="Watch live call to action">
-    <div class="callout" style="text-align:center">
-      <h2 style="margin-top:0">Watch live</h2>
-      <p>
-        Join Ama and {site.community.name} on Twitch every Tuesday, Thursday, and Sunday from <strong>5–10 PM ET</strong>.
-        {site.community.discordNotice}
-      </p>
-      <div class="cta-row" style="justify-content:center;margin-top:12px">
-        <a class="cta" href={socialByKey.twitch.url} target="_blank" rel="noopener">
-          <SocialIcon platform="twitch" size={19} />
-          <span>Watch AmaDerrp on Twitch</span>
-        </a>
-      </div>
-    </div>
-  </section>
 </Layout>

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  piece: CollectionEntry<'artworks'>;
+  portrait?: boolean;
+  heading?: 'h2' | 'h3';
+}
+const {
+  piece: { data },
+  portrait = false,
+  heading: Heading = 'h2',
+} = Astro.props;
+---
+
+<figure class="artwork" data-kind={data.kind}>
+  <a href={data.image} aria-label={`View ${data.title}`}>
+    <img
+      src={data.image}
+      alt={data.alt}
+      width="640"
+      height={portrait ? 800 : 640}
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <figcaption>
+    <span class="kicker">
+      {data.kind}
+      {data.commissioned && data.kind !== 'Commission' && ' · Commissioned'}
+    </span>
+    <Heading>{data.title}</Heading>
+    {data.blurb && <p>{data.blurb}</p>}
+    <time datetime={data.publishDate.toISOString()}>
+      {data.publishDate.toISOString().slice(0, 10)}
+    </time>
+  </figcaption>
+</figure>
