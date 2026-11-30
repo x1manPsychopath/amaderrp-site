@@ -124,7 +124,7 @@ export const site = {
     ] as CommissionService[],
   },
   characterImage: {
-    src: '/ama-v3-fullbody.png',
+    src: '/ama-v3-cutout.png',
     width: 1080,
     height: 1920,
     alt: 'AmaDerrp v3 character — teal-haired artist in a deep-teal jacket with ice-crystal trim, black corset, and burgundy belts',

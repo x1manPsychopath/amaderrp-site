@@ -118,3 +118,17 @@ Measured with Lighthouse 13.6.0 (mobile preset, simulated throttling, headless C
 | Links (`/links/`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
 | 404 (`/404.html`) | 100 | 100 | 100 | 100 | 0.75 s | 0 |
 
+## V3 transparent cut-out swap (Antigravity)
+
+Swapped the character card portrait to Joshua's transparent-background cut-out on branch `antigravity/cutout-swap-2026-11-29` (from `9ca3926`).
+
+- **Source file & alpha verification:** `AmaDerrp_v3_cutout.png` (`1080×1920`, RGBA, 663,392 bytes). Alpha channel extrema confirmed at `(0, 255)` with `1,542,129` fully transparent pixels (`α = 0`), `41,500` semi-transparent edge pixels (`1 ≤ α ≤ 254`), and `489,971` fully opaque pixels (`α = 255`).
+- **200% edge inspection (`docs/review/cutout-inspect/`):** Rendered at 200% zoom over both paper (`#F7F5EF`) and deep frame (`#152A1B`). Over the card's actual paper background (`#F7F5EF`), the silhouette sits cleanly with zero visible halo, intact ahoge and outer hair strands, and sharp crystal sleeve/boot tips. Over the dark `#152A1B` diagnostic fill at 200% zoom, a faint 1px pale anti-aliasing matte from the original white-ground line-art extraction is visible along outer curves (hair tips, outer crystal points, and boot soles), plus two tiny 1–2px enclosed corner gaps where hair meets the collar/ear that retain white pixels. Per hard rules, the source artwork was not edited, retouched, or re-cut.
+- **Assets kept, added, and removed:**
+  - Kept `public/ama-v3-cutout.png` (`1080×1920`, RGBA, unedited copy of `AmaDerrp_v3_cutout.png`) and updated `site.characterImage.src` in `src/data/site.ts` to `/ama-v3-cutout.png`.
+  - Generated `public/ama-v3-cutout.webp` (`495×880`, RGBA, 84,058 bytes, premultiplied Lanczos downsample saved at WebP `quality=95, alpha_quality=100`, alpha extrema `(0, 255)`) and pointed `src/components/CharacterCard.astro` (`/` and `/about`) to `/ama-v3-cutout.webp`. Preserved the wood arch frame, deep-forest caption bar, `#F7F5EF` paper interior, uncropped full body, and `object-fit: contain`.
+  - Removed `public/ama-v3-fullbody.webp` after confirming via `git grep` that nothing outside `CharacterCard.astro` and historical notes in `POLISH-REPORT.md` referenced it.
+  - Kept `public/ama-v3-fullbody.png` (canonical master) completely untouched.
+- **Verification & screenshots:** Recorded before/after full-page screenshots at 1440px and 360px in `docs/review/cutout-before/` and `docs/review/cutout-after/`, plus 200% crops of the rendered home character card (`home-card-200pct*.png`). Verified 1 VGen link per page across all 7 built documents, 0 occurrences of the retired Discord invite, `showPrices: false` untouched, 0px horizontal overflow at 360px, and Lighthouse mobile `100 / 100 / 100 / 100` (`CLS 0`, `LCP 0.8 s`) on both `/` and `/about/`.
+
+
