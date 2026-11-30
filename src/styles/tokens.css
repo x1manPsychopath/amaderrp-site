@@ -246,16 +246,9 @@ footer a:hover {
   line-height: 1.03;
   letter-spacing: -0.07em;
   color: var(--cream);
-  background: linear-gradient(
-    165deg,
-    white 20%,
-    var(--v3-ice) 52%,
-    var(--mint) 85%
-  );
-  background-size: 140% 140%;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 0 #543a28) drop-shadow(0 6px 7px #11271ca1);
+  text-shadow:
+    0 3px 0 var(--wood),
+    0 5px 8px var(--forest-deep);
 }
 .wordmark::after {
   content: "";
@@ -456,7 +449,9 @@ footer a:hover {
   width: 100%;
   height: clamp(17rem, 27vw, 24rem);
   object-fit: contain;
-  mix-blend-mode: multiply;
+  opacity: 1;
+  filter: none;
+  mix-blend-mode: normal;
   z-index: 1;
 }
 .orbit {
@@ -491,6 +486,9 @@ footer a:hover {
     var(--cream),
     var(--v3-burgundy)
   );
+}
+.home-section {
+  background: var(--paper);
 }
 .home-section,
 .interior {
@@ -732,11 +730,6 @@ footer a:hover {
     opacity: 0.4;
   }
 }
-@keyframes shimmer {
-  to {
-    background-position: 100% 100%;
-  }
-}
 @keyframes enter {
   from {
     transform: translateY(4px);
@@ -756,9 +749,6 @@ footer a:hover {
   .in-view .fireflies i {
     animation: drift calc(4s + var(--i) * 0.4s) ease-in-out alternate infinite;
     animation-delay: calc(var(--i) * -0.8s);
-  }
-  .hero:has(.in-view) .wordmark {
-    animation: shimmer 9s ease-in-out alternate infinite;
   }
   .cta,
   .artwork a {

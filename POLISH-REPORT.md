@@ -62,3 +62,29 @@ Only the checked-in portrait was available. Its original composition includes th
 - Routes — `src/pages/index.astro`, `about.astro`, `gallery.astro`, `commissions.astro`, `schedule.astro`, `links.astro`, `404.astro`.
 - Local assets — `public/ama-v3-fullbody.webp`, `public/crystal.svg`, `public/fonts/baloo-2-latin-wght-normal.woff2` and its accompanying `Baloo-LICENSE.txt`.
 - Review record — `POLISH-REPORT.md`. A separate untracked copy of the task brief also contained the retired invite; its literal was redacted locally and the brief was left outside the commit.
+
+## Follow-up fixes
+
+Screenshot review of the local build based on `9e861c7`, November 29, 2026. [Desktop, 1440px](docs/review/hero-1440.png) · [Mobile, 360px](docs/review/hero-360.png).
+
+The portrait now uses normal blending, full opacity and no filter over the paper mat (#F7F5EF). The clipped branch was baked into the top-left of the source. The display WebP removes that ornament and makes the exterior white backdrop transparent. The original PNG is intact. The shared card still fits the entire image with `object-fit: contain`.
+
+For comparison, Chrome rendered the original PNG in the same image box. Across both screenshots, mean brightness differed by less than one level on a 0–255 scale in each sampled area (face, ice-blue top and crystal sleeve trim). The full figure and its margins are visible at both widths.
+
+The hero name now uses solid cream with wood and deep-frame shadows at the existing size and position. All three studio columns use the same paper surface; the radial highlight has been removed from this section.
+
+### Verification
+
+The production build completed without warnings. Mobile Lighthouse used the same local static-file setup as the baseline. Home LCP was 0.75 s against 0.76 s at the base commit. The 404 row measures the directly served error document.
+
+| Document | Performance / Accessibility / Best Practices / SEO | CLS | LCP |
+| --- | --- | ---: | ---: |
+| Home | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+| About | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+| Gallery | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+| Commissions | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+| Schedule | 100 / 100 / 100 / 100 | 0 | 0.94 s |
+| Links | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+| 404 | 100 / 100 / 100 / 100 | 0 | 0.75 s |
+
+At 360px and 1440px, all seven documents had zero active animations under reduced motion, no horizontal overflow, and exactly one commission link to the canonical VGen URL. The mobile menu opened, exposed six destinations and closed with Escape. With JavaScript disabled it navigated to Gallery. An isolated build rechecked the enabled price flag against its three existing “from” values; the production build rendered “See VGen listing” in all three service rows.
