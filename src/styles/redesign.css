@@ -259,8 +259,8 @@ button {
 
 /* Crop 1400x1080 PNG transparent padding tightly to visible wordmark (~44px tall) */
 .header-logo {
-  width: 158px;
-  height: 50px;
+  width: 162px;
+  height: 49px;
   object-fit: cover;
   object-position: 50% 51%;
   display: block;
@@ -520,12 +520,14 @@ button {
 }
 
 .hero-logo-wrap {
+  display: block;
   margin-top: 0.45rem;
   width: 100%;
 }
 
 .hero-logo {
   width: min(100%, 400px);
+  height: auto;
   aspect-ratio: 3.15 / 1;
   object-fit: cover;
   object-position: 50% 51%;
@@ -1142,19 +1144,21 @@ button {
   z-index: 10;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-shrink: 0;
+  gap: 0.45rem;
 }
 
 .filter-btn {
   min-height: 44px;
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 0.9rem;
   border-radius: 1rem;
   background: var(--forest);
   color: var(--cream);
   border: 1px solid rgba(138, 90, 51, 0.65);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
