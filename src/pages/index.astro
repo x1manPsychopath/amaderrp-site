@@ -1,84 +1,980 @@
 ---
-import ArtworkCard from '../components/ArtworkCard.astro';
-import { getCollection } from 'astro:content';
-import Layout from '../layouts/Layout.astro';
-import CharacterCard from '../components/CharacterCard.astro';
-import Forest from '../components/Forest.astro';
+import ForestLayout from '../layouts/ForestLayout.astro';
 import SocialIcon from '../components/SocialIcon.astro';
+import { getCollection } from 'astro:content';
 import { site } from '../data/site';
-import { socialByKey } from '../data/socials';
-const preview = (await getCollection('artworks', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 3);
+import { socials, socialByKey } from '../data/socials';
+
+const publishedWorks = (await getCollection('artworks', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+
+const categoryMap: Record<string, string> = {
+  Commission: 'Character Design',
+  Personal: 'Character Design',
+  'Cryptid Journal': 'Cryptid Journals',
+  Challenge: 'Derp Doodles',
+  'Emote / Asset': 'Derp Doodles',
+};
+
+const dayMarks: Record<string, string> = {
+  Tuesday: '🎨',
+  Thursday: '🌙',
+  Sunday: '🪿',
+};
 ---
 
-<Layout commissionLinkInMain>
-  <section class="hero" aria-labelledby="artist">
-    <Forest />
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="kicker">
-          <span aria-hidden="true">✦</span> Digital artist &amp; Twitch streamer
-        </p>
-        <div class="sign">
-          <h1 id="artist" class="wordmark">
-            {site.name}
-          </h1>
-          <i class="vine" aria-hidden="true"></i>
-        </div>
-        <p class="hero-lede">Art commissions &amp; cozy chaos streams.</p>
-        <p class="schedule-pill">
-          <i aria-hidden="true"></i>
-          {site.schedule.strip}
-        </p>
-        <div class="actions">
-          <a class="cta primary" href={socialByKey.vgen.url}>
-            <SocialIcon platform="vgen" size={19} /> Commission on VGen
-          </a>
-          <a class="cta ghost" href={socialByKey.twitch.url}>
-            <SocialIcon platform="twitch" size={18} /> Watch on Twitch
-          </a>
+<ForestLayout
+  title="AmaDerrp — Cozy Forest Art, Cryptid Lore & Goose Chaos"
+  description="Cozy, chaos filled illustration & cryptid lore by AmaDerrp. Watch on Twitch Tue/Thu/Sun 5:00–10:00 PM ET, or book commissions on VGen."
+>
+  <!-- Webbed Goose Footprints Along Desktop Scroll Margins -->
+  <div class="margin-tracks" aria-hidden="true">
+    <svg class="margin-print" style="top:14%; right:1.1rem; transform:rotate(168deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:19%; right:2.2rem; transform:rotate(188deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:34%; left:1.1rem; transform:rotate(172deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:39%; left:2.1rem; transform:rotate(192deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:58%; right:1.2rem; transform:rotate(170deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:64%; right:2.3rem; transform:rotate(186deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:82%; left:1.2rem; transform:rotate(170deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+    <svg class="margin-print" style="top:87%; left:2.2rem; transform:rotate(188deg)" viewBox="0 0 24 24"><use href="#goose-footprint" /></svg>
+  </div>
+
+  <!-- Sticky Top Anchor Nav -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a href="#home" class="brand-link" aria-label="AmaDerrp home">
+        <span class="crystal-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L17 8L15 21L12 22L9 21L7 8L12 2Z" fill="#A8E6FF" />
+            <path d="M12 2L17 8L12 11V2Z" fill="#FFF6E0" fill-opacity="0.65" />
+          </svg>
+        </span>
+        <img
+          class="header-logo"
+          src="/AmaDerrp_logo_2.png"
+          alt="AmaDerrp"
+          width="1400"
+          height="1080"
+        />
+      </a>
+
+      <div class="nav-links">
+        <a href="#home" data-nav="home" class="nav-link active">Home</a>
+        <a href="#schedule" data-nav="schedule" class="nav-link">Schedule</a>
+        <a href="#gallery" data-nav="gallery" class="nav-link">Gallery</a>
+        <a href="#commissions" data-nav="commissions" class="nav-link">Commissions</a>
+        <a href="#community" data-nav="community" class="nav-link">About</a>
+      </div>
+
+      <div class="honk-wrap">
+        <button id="honk-btn" type="button" class="honk-btn" title="Trigger chat command !honk">
+          <span aria-hidden="true">🪿</span>
+          <span>!honk</span>
+          <span id="honk-counter" class="honk-counter">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Floating !honk Toast Container & Cursor Firefly -->
+  <div id="honk-stage" aria-live="polite"></div>
+  <div id="cursor-firefly" aria-hidden="true"></div>
+
+  <main id="main-content" class="page-main">
+    <!-- =========================================================
+         1. HERO SECTION
+         ========================================================= -->
+    <section id="home" class="section-block" aria-labelledby="hero-heading">
+      <div class="hero-card wood-frame">
+        <div id="hero-fireflies" class="hero-fireflies" aria-hidden="true"></div>
+
+        <svg class="hero-crystals" viewBox="0 0 160 120" fill="currentColor" aria-hidden="true">
+          <polygon points="20,120 35,45 55,120" />
+          <polygon points="50,120 75,20 98,120" />
+          <polygon points="90,120 115,60 132,120" />
+        </svg>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="status-pill">
+              <span class="status-dot" aria-hidden="true">
+                <span class="status-dot-ping"></span>
+                <span class="status-dot-core"></span>
+              </span>
+              <span>Commissions {site.commissions.status} on VGen · {site.commissions.ratingLine}</span>
+            </div>
+
+            <p class="hero-tagline">
+              <span aria-hidden="true">✦</span>
+              <span>COZY, CHAOS FILLED ILLUSTRATION &amp; CRYPTID LORE</span>
+            </p>
+
+            <h1 id="hero-heading" class="hero-title">
+              Welcome to the <span class="text-mint">Derrpy Woods</span> of <span class="sr-only">AmaDerrp</span>
+              <span class="hero-logo-wrap">
+                <img
+                  class="hero-logo"
+                  src="/AmaDerrp_logo_2.png"
+                  alt=""
+                  width="1400"
+                  height="1080"
+                />
+              </span>
+            </h1>
+
+            <p class="hero-desc">
+              Cozy digital illustration, character designs, cryptid journals, and frequent interruptions from Goose (<code>!honk</code>).
+            </p>
+
+            <div class="hero-actions">
+              <a href={socialByKey.twitch.url} target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <SocialIcon platform="twitch" size={20} />
+                <span>Watch on Twitch</span>
+              </a>
+              <a href={socialByKey.vgen.url} target="_blank" rel="noopener noreferrer" class="btn-cream">
+                <SocialIcon platform="vgen" size={18} />
+                <span>Commissions on VGen</span>
+              </a>
+            </div>
+
+            <div class="hero-motifs">
+              <span class="motif-pill motif-ice">💎 CHAOS, HONKS &amp; LORE</span>
+              <span class="motif-pill motif-firefly">✨ Tue / Thu / Sun · 5:00–10:00 PM ET</span>
+              <span class="motif-pill motif-chaos">🪿 Home of Art Gloop</span>
+            </div>
+          </div>
+
+          <div class="hero-art-col">
+            <!-- Peeking Cartoon Goose Mascot -->
+            <div class="hero-goose goose-mascot-instance">
+              <div class="goose-bubble">
+                <span id="hero-goose-bubble">honk. (welcome to the woods)</span>
+              </div>
+              <svg class="goose-svg-hero" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g class="goose-party-hat" hidden>
+                  <polygon points="44,4 35,20 53,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+                  <circle cx="44" cy="4" r="3" fill="#FFE98A" stroke="#152A1B" stroke-width="2" />
+                </g>
+                <path d="M32 74 C32 54, 34 38, 36 26 C37 19, 43 16, 48 18 C52 20, 53 25, 50 30 C47 36, 48 54, 52 74 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M50 22 L64 24 L50 28 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="45" cy="22" r="2.2" fill="#152A1B" />
+                <circle cx="43" cy="26" r="2" fill="#E7549A" />
+              </svg>
+            </div>
+
+            <!-- Tall Wood-Framed Full-Body Character Card -->
+            <figure class="character-frame wood-frame frame-hover" style="margin:0">
+              <div class="character-mat">
+                <svg class="corner-shard-tl" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="4,2 14,6 8,18 2,12" />
+                </svg>
+                <svg class="corner-shard-tr" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="20,2 10,6 16,18 22,12" />
+                </svg>
+
+                <img
+                  src="/ama-v3-cutout.webp"
+                  alt={site.characterImage.alt}
+                  width={site.characterImage.width}
+                  height={site.characterImage.height}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+
+                <!-- Hidden Critter #1 -->
+                <button
+                  type="button"
+                  class="easter-critter hero-critter-pos"
+                  data-critter="frog"
+                  aria-label="Hidden critter 1: tiny frog"
+                  title="Found a tiny frog! (1/6)"
+                >
+                  🐸
+                </button>
+              </div>
+            </figure>
+          </div>
         </div>
       </div>
-      <CharacterCard priority />
+
+      <!-- Next Stream Strip -->
+      <div class="next-stream-strip">
+        <div class="next-stream-left">
+          <div class="next-stream-icon" aria-hidden="true">📡</div>
+          <div>
+            <div class="next-stream-badges">
+              <span class="badge-next">Next Stream</span>
+              <span class="badge-hours">{site.schedule.hours}</span>
+            </div>
+            <p class="next-stream-line">
+              Tue Adventure Tuesday · Thu Flex · Sun Art n Goose Shenanigans
+            </p>
+          </div>
+        </div>
+        <a href={socialByKey.twitch.url} target="_blank" rel="noopener noreferrer" class="btn-twitch-sm">
+          Watch on Twitch ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Periodic Waddling Goose Stage Across the Forest Gap -->
+    <div id="goose-walker-lane" class="goose-walker-lane" aria-hidden="true">
+      <svg id="waddle-goose-actor" class="waddle-goose-actor" viewBox="0 0 80 80" fill="none">
+        <g class="goose-party-hat" hidden>
+          <polygon points="44,4 35,20 53,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+        </g>
+        <path d="M18 52 C18 39, 34 36, 44 40 L45 24 C46 18, 52 16, 56 18 C60 20, 60 25, 57 29 C54 33, 55 43, 58 49 C61 56, 52 62, 36 62 C23 62, 18 58, 18 52 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round" />
+        <path d="M57 21 L69 23 L57 27 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+        <circle cx="53" cy="21" r="2" fill="#152A1B" />
+        <path d="M33 62 L31 71 M44 62 L46 71" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" />
+      </svg>
     </div>
-  </section>
-  <section class="sheet home-section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">Art Gloop · Live on Twitch</p>
-          <h2>In the studio</h2>
+
+    <!-- =========================================================
+         2. SCHEDULE SECTION
+         ========================================================= -->
+    <section id="schedule" class="section-block" aria-labelledby="schedule-heading">
+      <div class="dark-firefly-zone dark-panel wood-frame">
+        <div class="panel-head-row">
+          <div>
+            <span class="eyebrow-pill">Weekly Forest Broadcasts</span>
+            <h2 id="schedule-heading" class="section-heading-light">Stream Schedule</h2>
+          </div>
+          <div class="hours-chip">
+            <span aria-hidden="true">🕒</span>
+            <span>All Streams: {site.schedule.hours}</span>
+          </div>
         </div>
-        <a class="text-link" href="/schedule/">
-          Stream schedule <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="nights">
-        {site.schedule.standingNights.map((night) => (
-          <article class="night">
-            <p class="kicker">{night.day}</p>
-            <h3>{night.title}</h3>
-            <p>{night.summary}</p>
-          </article>
-        ))}
-      </div>
-      <div class="section-head archive-line">
-        <div>
-          <p class="kicker">Illustration &amp; character design</p>
-          <h2>Art archive</h2>
+
+        <div class="schedule-grid">
+          {site.schedule.standingNights.map((night) => {
+            const mark = dayMarks[night.day] ?? night.mark;
+            const isSun = night.day === 'Sunday';
+            const isTue = night.day === 'Tuesday';
+            return (
+              <article class:list={['day-card frame-hover', isSun ? 'day-card-sunday' : 'wood-frame-thin']}>
+                <div>
+                  <div class="day-card-top">
+                    <span class:list={['day-pill', isTue ? 'day-pill-tue' : isSun ? 'day-pill-sun' : 'day-pill-thu']}>
+                      <span aria-hidden="true">{mark}</span>
+                      <span>{night.day.toUpperCase()}</span>
+                    </span>
+                    <span class="day-time">{night.time}</span>
+                  </div>
+                  <h3 class="day-title">{night.title}</h3>
+                  <p class="day-summary">{night.summary}</p>
+                  <p class="day-summary" style="font-size:0.84rem;opacity:0.8">{night.detail}</p>
+                </div>
+
+                <div class:list={['day-footer', isSun && 'day-footer-sun']}>
+                  <span>{mark} {night.category} · {night.cadence}</span>
+                  {night.day === 'Tuesday' && (
+                    <button
+                      type="button"
+                      class="easter-critter"
+                      data-critter="duck"
+                      aria-label="Hidden critter 2: tiny duck"
+                      title="Found a tiny duck! (2/6)"
+                    >
+                      🦆
+                    </button>
+                  )}
+                  {night.day === 'Thursday' && (
+                    <button
+                      type="button"
+                      class="easter-critter"
+                      data-critter="capybara"
+                      aria-label="Hidden critter 3: chill capybara"
+                      title="Found a chill capybara! (3/6)"
+                    >
+                      🦫
+                    </button>
+                  )}
+                  {isSun && <span>🔥 !honk night</span>}
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <a class="text-link" href="/gallery/">
-          Explore the gallery <span aria-hidden="true">↗</span>
-        </a>
+
+        <p class="saturday-note">
+          {site.schedule.saturdayRule} All times are {site.schedule.timezoneLabel}.
+        </p>
       </div>
-      {preview.length > 0 && (
-        <div class="masonry">
-          {preview.map((piece, i) => (
-            <ArtworkCard piece={piece} portrait={i === 1} heading="h3" />
-          ))}
+    </section>
+
+    <div class="squiggle-divider" aria-hidden="true">
+      <svg viewBox="0 0 360 24" fill="none">
+        <path
+          d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12"
+          stroke="currentColor"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         3. GALLERY SECTION (Real Content Collection + Honest Coming Soon)
+         ========================================================= -->
+    <section id="gallery" class="section-block gallery-section" aria-labelledby="gallery-heading">
+      <div class="gallery-goose goose-mascot-instance" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none">
+          <g class="goose-party-hat" hidden>
+            <polygon points="44,4 35,20 53,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="44" cy="4" r="3" fill="#FFE98A" stroke="#152A1B" stroke-width="2" />
+          </g>
+          <path d="M22 68 C20 54, 32 48, 42 48 L42 26 C42 19, 47 16, 52 18 C56 20, 57 25, 54 30 C52 34, 52 46, 56 54 C60 62, 54 70, 40 70 C28 70, 23 70, 22 68 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round" />
+          <path d="M54 22 L67 24 L54 28 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="49" cy="22" r="2.2" fill="#152A1B" />
+        </svg>
+      </div>
+
+      <div class="dark-firefly-zone gallery-header-card wood-frame">
+        <div style="position:relative;z-index:10">
+          <span class="gallery-kicker">Framed Forest Wall</span>
+          <h2 id="gallery-heading" class="section-heading-light" style="margin-top:0.2rem">
+            Sketchbook &amp; Lore Gallery
+          </h2>
+          <p class="gallery-sub">
+            Character designs, cryptid journals, and stream derps curated for the forest wall.
+          </p>
+        </div>
+
+        <div id="gallery-filters" class="filter-bar" role="group" aria-label="Artwork Categories">
+          <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active">
+            All ({publishedWorks.length})
+          </button>
+          <button type="button" data-filter="Character Design" aria-pressed="false" class="filter-btn">
+            Character Design
+          </button>
+          <button type="button" data-filter="Cryptid Journals" aria-pressed="false" class="filter-btn">
+            Cryptid Journals
+          </button>
+          <button type="button" data-filter="Derp Doodles" aria-pressed="false" class="filter-btn">
+            Derp Doodles
+          </button>
+        </div>
+      </div>
+
+      {publishedWorks.length > 0 ? (
+        <div id="gallery-grid" class="masonry-grid">
+          {publishedWorks.map(({ data }, i) => {
+            const cat = categoryMap[data.kind] ?? 'Character Design';
+            const tapeClass = i % 3 === 1 ? 'alt-firefly' : i % 3 === 2 ? 'alt-ice' : '';
+            return (
+              <article data-category={cat} class="gallery-card wood-frame-thin frame-hover">
+                <span class:list={['washi-tape', tapeClass]} aria-hidden="true"></span>
+                <img src={data.image} alt={data.alt} loading="lazy" decoding="async" />
+                <div style="padding:0.75rem 0.25rem 0.15rem">
+                  <h3 style="font-size:1.15rem;color:var(--forest-deep)">{data.title}</h3>
+                  {data.blurb && <p style="font-size:0.86rem;color:rgba(21,42,27,0.8);margin-top:0.25rem">{data.blurb}</p>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <div class="gallery-coming-soon wood-frame-thin frame-hover">
+          <span class="washi-tape alt-firefly" aria-hidden="true"></span>
+          <div class="gallery-cs-body">
+            <div class="gallery-cs-emblem" aria-hidden="true">
+              <img src="/crystal.svg" width="38" height="44" alt="" />
+            </div>
+            <div>
+              <h3 class="gallery-cs-title">The forest gallery archive is coming soon.</h3>
+              <p class="gallery-cs-copy">
+                Ama is hand-picking finished pieces for the wall. In the meantime, browse her recent illustrations and art reels on Instagram.
+              </p>
+            </div>
+          </div>
+          <a href={socialByKey.instagram.url} target="_blank" rel="noopener noreferrer" class="btn-instagram">
+            <SocialIcon platform="instagram" size={18} />
+            <span>View Art on Instagram ↗</span>
+          </a>
+
+          <!-- Hidden Critter #4 -->
+          <button
+            type="button"
+            class="easter-critter gallery-critter-pos"
+            data-critter="fox"
+            aria-label="Hidden critter 4: woodland fox"
+            title="Found a woodland fox! (4/6)"
+          >
+            🦊
+          </button>
         </div>
       )}
+    </section>
+
+    <div class="squiggle-divider" aria-hidden="true">
+      <svg viewBox="0 0 360 24" fill="none">
+        <path
+          d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12"
+          stroke="currentColor"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
     </div>
-  </section>
-</Layout>
+
+    <!-- =========================================================
+         4. COMMISSIONS & BITS LADDER SECTION (VGen Only, No Sample Thumbnails)
+         ========================================================= -->
+    <section id="commissions" class="section-block" aria-labelledby="commissions-heading">
+      <div class="commissions-panel wood-frame">
+        <div class="commissions-head">
+          <div>
+            <span class="verified-badge">● Verified VGen Artist · {site.commissions.reviewCountLine}</span>
+            <h2 id="commissions-heading" class="section-heading-dark">
+              Art Commissions &amp; Stream Bits
+            </h2>
+            <p class="commissions-sub">{site.commissions.routeNotice}</p>
+          </div>
+          <a href={socialByKey.vgen.url} target="_blank" rel="noopener noreferrer" class="btn-vgen">
+            <SocialIcon platform="vgen" size={18} />
+            <span>Open VGen Shop ↗</span>
+          </a>
+        </div>
+
+        <div class="tier-grid">
+          {site.commissions.services.map((service, idx) => {
+            const displayName = service.name === 'Headshot' ? 'Headshot / PFP' : service.name === 'Full body' ? 'Full Body' : service.name;
+            const isFeatured = idx === 1;
+            return (
+              <article class:list={['tier-card frame-hover', isFeatured && 'tier-card-featured']}>
+                <div>
+                  <div class="tier-head">
+                    <h3 class="tier-name">{displayName}</h3>
+                    <span class="tier-price">from {service.priceFrom}</span>
+                  </div>
+                  <p class="tier-desc">{service.description}</p>
+                </div>
+                <a
+                  href={socialByKey.vgen.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={['btn-tier', isFeatured && 'btn-tier-featured']}
+                >
+                  Request on VGen ↗
+                </a>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="commercial-bar">
+          <p class="commercial-text">
+            <span aria-hidden="true">📜</span>
+            <span>{site.commissions.commercialNote}</span>
+          </p>
+          <a href={socialByKey.vgen.url} target="_blank" rel="noopener noreferrer" class="commercial-link">
+            View VGen Terms &amp; Add-ons ↗
+          </a>
+        </div>
+
+        <!-- Bits Ladder -->
+        <div class="dark-firefly-zone bits-panel">
+          <div class="bits-head">
+            <div>
+              <span class="bits-kicker">Live Twitch Chaotic Redeems</span>
+              <h3 class="section-heading-light" style="font-size:1.55rem;margin-top:0.2rem">
+                Twitch Bits Derp Ladder 🪿
+              </h3>
+            </div>
+            <span class="bits-badge">Drawn live on stream</span>
+          </div>
+
+          <div class="bits-grid">
+            {site.schedule.streamPerks.bitsLadder.map((row, idx) => {
+              const amount = row.bits.replace(' Bits', '');
+              const is500 = idx === 1;
+              const is1000 = idx === 2;
+              return (
+                <div class:list={['bits-card', is500 && 'bits-card-500', is1000 && 'bits-card-1000']}>
+                  <div class:list={['bits-amount', is500 && 'bits-amount-500', is1000 && 'bits-amount-1000']}>
+                    <span>{amount}</span>
+                    <small>Bits</small>
+                  </div>
+                  <div>
+                    <h4 class="bits-title">{row.reward}</h4>
+                    <p class="bits-sub">Twitch stream Bits milestone</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Hidden Critter #5 -->
+        <button
+          type="button"
+          class="easter-critter commissions-critter-pos"
+          data-critter="dog"
+          aria-label="Hidden critter 5: happy pup"
+          title="Found a happy pup! (5/6)"
+        >
+          🐶
+        </button>
+      </div>
+    </section>
+
+    <div class="squiggle-divider" aria-hidden="true">
+      <svg viewBox="0 0 360 24" fill="none">
+        <path
+          d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12"
+          stroke="currentColor"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         5. ABOUT & COMMUNITY SECTION (Real Verbatim Intro + Non-Linked Discord + Sub Tiers)
+         ========================================================= -->
+    <section id="community" class="section-block community-grid" aria-labelledby="about-heading">
+      <div class="community-left">
+        <div class="bio-card wood-frame">
+          <div class="bio-head">
+            <div class="bio-avatar-badge" aria-hidden="true">🌿</div>
+            <div>
+              <span class="bio-kicker">About the Artist · {site.pronouns}</span>
+              <h2 id="about-heading" class="section-heading-dark" style="font-size:1.75rem">
+                Hey, I'm AmaDerrp!
+              </h2>
+            </div>
+          </div>
+
+          <p class="bio-quote">
+            Hi, I'm AmaDerrp! Just call me Derrp — I'm a Digital Artist with a Goose friend. I stream cozy art, character design, silly memes, and unplanned nonsense. Come join the party!
+          </p>
+
+          <p style="font-size:0.9rem;color:rgba(21,42,27,0.8);font-style:italic">
+            “{site.linktreeBio}”
+          </p>
+
+          <div class="bio-tags">
+            <span class="bio-tag">🎨 Digital Artist</span>
+            <span class="bio-tag">📖 Cryptid Journals</span>
+            <span class="bio-tag bio-tag-pink">🪿 Goose Chaos ({site.community.gooseCommand})</span>
+          </div>
+        </div>
+
+        <!-- Non-linked Art Gloop Discord Community Notice -->
+        <div class="discord-notice-card wood-frame">
+          <span class="discord-pill">🫧 Community Hangout</span>
+          <h3 class="section-heading-light" style="font-size:1.55rem">
+            {site.community.discordNotice}
+          </h3>
+          <p style="font-size:0.94rem;color:rgba(255,246,224,0.86)">
+            {site.community.description}
+          </p>
+          <p class="discord-note-foot">
+            Ask in Twitch chat during any live stream for the current community invite.
+          </p>
+        </div>
+      </div>
+
+      <!-- Twitch Subscription Tiers -->
+      <div class="dark-firefly-zone subs-card wood-frame">
+        <div style="position:relative;z-index:10">
+          <span class="eyebrow-pill" style="background:transparent;padding-inline:0;color:var(--firefly)">
+            Support the Grove
+          </span>
+          <h2 class="section-heading-light">Twitch Sub Tiers &amp; Perks</h2>
+          <p style="font-size:0.9rem;color:rgba(255,246,224,0.8);margin-top:0.3rem">
+            Subscriber perks in the Art Gloop woods on Twitch.
+          </p>
+        </div>
+
+        <div class="subs-list">
+          <div class="sub-tier">
+            <div class="sub-badge">T1</div>
+            <div>
+              <div class="sub-title-row">
+                <h3 style="font-size:1.2rem;color:var(--cream)">Derpling</h3>
+              </div>
+              <p class="sub-desc">{site.schedule.streamPerks.subTiers[0].perks}.</p>
+            </div>
+          </div>
+
+          <div class="sub-tier sub-tier-t2">
+            <div class="sub-badge sub-badge-t2">T2</div>
+            <div>
+              <div class="sub-title-row">
+                <h3 style="font-size:1.2rem;color:var(--cream)">Cryptid</h3>
+                <span class="sub-perk-tag">★ Priority Requests</span>
+              </div>
+              <p class="sub-desc">{site.schedule.streamPerks.subTiers[1].perks}.</p>
+            </div>
+          </div>
+
+          <div class="sub-tier sub-tier-t3">
+            <div class="sub-badge sub-badge-t3">T3</div>
+            <div>
+              <div class="sub-title-row">
+                <h3 style="font-size:1.2rem;color:var(--firefly)">Tier 3</h3>
+                <span class="sub-perk-tag sub-perk-tag-pink">🎟️ Raffle Entry</span>
+              </div>
+              <p class="sub-desc">{site.schedule.streamPerks.subTiers[2].perks}.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="position:relative;z-index:10">
+          <a
+            href={socialByKey.twitch.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+            style="width:100%;justify-content:center"
+          >
+            <SocialIcon platform="twitch" size={18} />
+            <span>Subscribe on Twitch ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Deep Frame Footer (Plain-Text "AmaDerrp" + Sleeping Goose + Hidden Menagerie) -->
+  <footer class="dark-firefly-zone site-footer">
+    <div class="sleeping-goose goose-mascot-instance" aria-hidden="true">
+      <svg viewBox="0 0 90 60" fill="none">
+        <g class="goose-party-hat" hidden>
+          <polygon points="62,6 54,20 70,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+        </g>
+        <path d="M16 44 C16 28, 42 26, 56 32 C64 22, 74 24, 72 34 C70 42, 62 48, 42 48 C24 48, 16 48, 16 44 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round" />
+        <path d="M71 31 L81 33 L70 36 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round" />
+        <path d="M62 30 Q64.5 32.5 67 30" stroke="#152A1B" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <span class="sleeping-zzz">zZz...</span>
+    </div>
+
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span aria-hidden="true">💎</span>
+          <span>AmaDerrp</span>
+        </div>
+
+        <nav class="footer-socials" aria-label="Official platforms">
+          {socials.map((s) => (
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              <SocialIcon platform={s.key} size={15} />
+              <span>{s.platform}</span>
+            </a>
+          ))}
+          <a href="#home">Back to Top ↑</a>
+        </nav>
+      </div>
+
+      <div class="footer-menagerie">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+
+        <div class="menagerie-center">
+          <span>Hidden menagerie: 6 critters — did you find them all?</span>
+          <span id="menagerie-count" class="menagerie-count">0/6</span>
+          <!-- Hidden Critter #6 -->
+          <button
+            type="button"
+            class="easter-critter"
+            data-critter="goose"
+            aria-label="Hidden critter 6: tiny goose"
+            title="Found the 6th critter — a tiny goose! (6/6)"
+          >
+            🪿
+          </button>
+        </div>
+
+        <a href={site.householdCrossPromo.url} target="_blank" rel="noopener noreferrer">
+          {site.householdCrossPromo.label} ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      // 1. Fireflies (skipped when prefers-reduced-motion is enabled)
+      if (!reducedMotion) {
+        const heroFireflies = document.getElementById('hero-fireflies');
+        if (heroFireflies) {
+          for (let i = 0; i < 16; i += 1) {
+            const dot = document.createElement('span');
+            dot.className = 'firefly-dot';
+            const size = Math.floor(Math.random() * 5) + 5;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            dot.style.left = `${(Math.random() * 94).toFixed(1)}%`;
+            dot.style.top = `${(Math.random() * 90).toFixed(1)}%`;
+            dot.style.setProperty('--dur', `${(Math.random() * 4 + 4.5).toFixed(1)}s`);
+            dot.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+            heroFireflies.appendChild(dot);
+          }
+        }
+
+        document.querySelectorAll('.dark-firefly-zone').forEach((zone) => {
+          for (let i = 0; i < 5; i += 1) {
+            const dot = document.createElement('span');
+            dot.className = 'dark-firefly';
+            dot.style.left = `${(8 + Math.random() * 84).toFixed(1)}%`;
+            dot.style.bottom = `${(8 + Math.random() * 35).toFixed(1)}%`;
+            dot.style.setProperty('--dur', `${(Math.random() * 4 + 7.5).toFixed(1)}s`);
+            dot.style.setProperty('--delay', `${(Math.random() * 5).toFixed(1)}s`);
+            zone.appendChild(dot);
+          }
+        });
+
+        // 2. Cursor-following firefly (fine pointer only — never on touch)
+        const cursorFirefly = document.getElementById('cursor-firefly');
+        if (cursorFirefly && isFinePointer) {
+          let mouseX = window.innerWidth / 2;
+          let mouseY = window.innerHeight / 2;
+          let currentX = mouseX;
+          let currentY = mouseY;
+          let active = false;
+
+          window.addEventListener(
+            'mousemove',
+            (e) => {
+              mouseX = e.clientX + 24;
+              mouseY = e.clientY + 24;
+              if (!active) {
+                active = true;
+                cursorFirefly.style.opacity = '0.8';
+              }
+            },
+            { passive: true },
+          );
+
+          const tickFirefly = () => {
+            currentX += (mouseX - currentX) * 0.05;
+            currentY += (mouseY - currentY) * 0.05;
+            cursorFirefly.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+            requestAnimationFrame(tickFirefly);
+          };
+          requestAnimationFrame(tickFirefly);
+        }
+
+        // 3. Periodic Waddling Goose Leaving Fading Webbed Footprints
+        const walkerLane = document.getElementById('goose-walker-lane');
+        const walkerActor = document.getElementById('waddle-goose-actor');
+        if (walkerLane && walkerActor) {
+          const runGooseWaddle = () => {
+            const laneWidth = walkerLane.clientWidth;
+            if (laneWidth < 180) return;
+
+            const startX = -48;
+            const endX = laneWidth + 48;
+            const durationMs = 7600;
+            const startTime = performance.now();
+            let lastPrintX = -20;
+            let stepSide = 1;
+
+            walkerActor.style.opacity = '1';
+
+            const stepFrame = (now: number) => {
+              const progress = Math.min((now - startTime) / durationMs, 1);
+              const x = startX + (endX - startX) * progress;
+              const bobY = Math.sin(progress * Math.PI * 22) * 3;
+              const tilt = Math.cos(progress * Math.PI * 22) * 7;
+
+              walkerActor.style.transform = `translate3d(${x}px, ${bobY}px, 0) rotate(${tilt}deg)`;
+
+              if (x - lastPrintX >= 44 && x > 10 && x < laneWidth - 20) {
+                lastPrintX = x;
+                stepSide *= -1;
+                const printSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                printSvg.setAttribute('viewBox', '0 0 24 24');
+                printSvg.setAttribute('class', 'waddle-print');
+                printSvg.style.left = `${x.toFixed(1)}px`;
+                printSvg.style.top = `${stepSide > 0 ? 30 : 20}px`;
+                printSvg.style.setProperty('--rot', `${stepSide > 0 ? 84 : 96}deg`);
+                const useEl = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+                useEl.setAttribute('href', '#goose-footprint');
+                printSvg.appendChild(useEl);
+                walkerLane.appendChild(printSvg);
+                setTimeout(() => printSvg.remove(), 7200);
+              }
+
+              if (progress < 1) {
+                requestAnimationFrame(stepFrame);
+              } else {
+                walkerActor.style.opacity = '0';
+              }
+            };
+
+            requestAnimationFrame(stepFrame);
+          };
+
+          setTimeout(runGooseWaddle, 1800);
+          setInterval(runGooseWaddle, 16000);
+        }
+      }
+
+      // 4. Gallery Filter Buttons
+      const filterButtons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+      const galleryCards = document.querySelectorAll<HTMLElement>('.gallery-card');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filter ?? 'all';
+          filterButtons.forEach((other) => {
+            const isCurrent = other === btn;
+            other.classList.toggle('active', isCurrent);
+            other.setAttribute('aria-pressed', String(isCurrent));
+          });
+          galleryCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.hidden = selected !== 'all' && cat !== selected;
+          });
+        });
+      });
+
+      // 5. Sticky Nav Active Highlight
+      const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+      const sections = document.querySelectorAll<HTMLElement>('section[id]');
+      const setActiveNav = (id: string) => {
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.dataset.nav === id);
+        });
+      };
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          if (link.dataset.nav) setActiveNav(link.dataset.nav);
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const navObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) setActiveNav(entry.target.id);
+            });
+          },
+          { rootMargin: '-30% 0px -55% 0px' },
+        );
+        sections.forEach((sec) => navObserver.observe(sec));
+      }
+
+      // 6. Interactive !honk Button + Party Hat at 10
+      const honkBtn = document.getElementById('honk-btn');
+      const honkCounter = document.getElementById('honk-counter');
+      const honkStage = document.getElementById('honk-stage');
+      const gooseMascots = document.querySelectorAll<HTMLElement>('.goose-mascot-instance');
+      const partyHats = document.querySelectorAll<SVGElement>('.goose-party-hat');
+      const heroBubble = document.getElementById('hero-goose-bubble');
+
+      let honkCount = 0;
+      const honkMessages = [
+        'HONK!! 🪿✨',
+        'A wild goose stole the stylus!',
+        '!honk — Peace was never an option!',
+        'HONK! (Goose chaos +10)',
+        'The cryptid journal has been honked!',
+      ];
+
+      const playSynthHonk = () => {
+        try {
+          const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [0, 0.14].forEach((offset, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(idx === 0 ? 310 : 340, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(195, now + offset + 0.11);
+            gain.gain.setValueAtTime(0.07, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.12);
+          });
+        } catch {
+          // Audio blocked or unsupported
+        }
+      };
+
+      const pushToast = (text: string) => {
+        if (!honkStage) return;
+        const toast = document.createElement('div');
+        toast.className = 'honk-toast';
+        const icon = document.createElement('span');
+        icon.textContent = '🪿';
+        const msg = document.createElement('span');
+        msg.textContent = text;
+        toast.append(icon, msg);
+        honkStage.appendChild(toast);
+        while (honkStage.children.length > 3 && honkStage.firstChild) {
+          honkStage.removeChild(honkStage.firstChild);
+        }
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2200);
+      };
+
+      if (honkBtn && honkCounter) {
+        honkBtn.addEventListener('click', () => {
+          honkCount += 1;
+          honkCounter.textContent = String(honkCount);
+          playSynthHonk();
+
+          if (!reducedMotion) {
+            gooseMascots.forEach((goose) => {
+              goose.classList.remove('goose-waddle');
+              void goose.offsetWidth;
+              goose.classList.add('goose-waddle');
+            });
+          }
+
+          if (honkCount >= 10) {
+            partyHats.forEach((hat) => hat.removeAttribute('hidden'));
+            if (heroBubble) {
+              heroBubble.textContent = 'HONK!! (party hat unlocked!)';
+            }
+          }
+
+          const message =
+            honkCount === 10
+              ? '🎉 10 HONKS! Tiny party hat unlocked!'
+              : honkMessages[Math.floor(Math.random() * honkMessages.length)];
+          pushToast(message);
+        });
+      }
+
+      // 7. Interactive Hidden Menagerie (6 Critters)
+      const critters = document.querySelectorAll<HTMLButtonElement>('.easter-critter');
+      const menagerieCountEl = document.getElementById('menagerie-count');
+      const foundSet = new Set<string>();
+
+      critters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.critter;
+          if (!id) return;
+          foundSet.add(id);
+          btn.classList.add('found');
+          if (menagerieCountEl) {
+            menagerieCountEl.textContent = `${foundSet.size}/6`;
+          }
+          if (foundSet.size === 6) {
+            pushToast('🎉 All 6 hidden forest critters found!');
+          } else {
+            pushToast(`Found critter ${foundSet.size}/6!`);
+          }
+        });
+      });
+    });
+  </script>
+</ForestLayout>
