@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AmaDerrp — Cozy Forest Art & Goose Chaos</title>
+  
+  <!-- Friendly Rounded Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Cozy Dusk Forest Palette & Typography Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1F4D2E',
+            deepframe: '#152A1B',
+            mint: '#3ED598',
+            pillgreen: '#22B573',
+            cream: '#FFF6E0',
+            paper: '#F7F5EF',
+            wood: '#8A5A33',
+            wooddark: '#633F22',
+            pinkchaos: '#E7549A',
+            firefly: '#FFE98A',
+            deepteal: '#154C52',
+            iceblue: '#A8E6FF',
+            burgundy: '#6E253D'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            body: ['Nunito', 'sans-serif']
+          },
+          boxShadow: {
+            'wood-frame': '0 10px 25px -5px rgba(10, 22, 13, 0.55), inset 0 1px 0 rgba(255, 246, 224, 0.25)',
+            'firefly-glow': '0 0 14px 3px rgba(255, 233, 138, 0.65)',
+            'pink-pop': '0 6px 18px -3px rgba(231, 84, 154, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Cozy Forest Wall Base */
+    body {
+      background-color: #1F4D2E;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(62, 213, 152, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(21, 76, 82, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(21, 42, 27, 0.6) 0%, transparent 60%);
+      color: #FFF6E0;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Framed-Art-on-a-Forest-Wall Borders */
+    .wood-frame {
+      border: 6px solid #8A5A33;
+      box-shadow:
+        0 12px 28px rgba(10, 22, 14, 0.6),
+        inset 0 0 0 2px #5C3A1E,
+        0 0 0 2px #152A1B;
+    }
+
+    .wood-frame-thin {
+      border: 4px solid #8A5A33;
+      box-shadow:
+        0 8px 20px rgba(10, 22, 14, 0.45),
+        inset 0 0 0 1px #5C3A1E;
+    }
+
+    /* Firefly Float Animation */
+    @keyframes floatFirefly {
+      0%, 100% {
+        transform: translate(0, 0) scale(0.95);
+        opacity: 0.35;
+      }
+      35% {
+        transform: translate(16px, -22px) scale(1.25);
+        opacity: 0.95;
+      }
+      70% {
+        transform: translate(-12px, -10px) scale(1.05);
+        opacity: 0.65;
+      }
+    }
+
+    .firefly-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFDF2 15%, #FFE98A 55%, rgba(255, 233, 138, 0) 100%);
+      box-shadow: 0 0 12px 3px rgba(255, 233, 138, 0.65);
+      pointer-events: none;
+      animation: floatFirefly var(--dur, 6s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Slow Upward Firefly Drift on Dark Sections */
+    @keyframes driftUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.85);
+        opacity: 0;
+      }
+      25% {
+        opacity: 0.85;
+      }
+      75% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-130px) translateX(18px) scale(1.1);
+        opacity: 0;
+      }
+    }
+    .dark-firefly {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFFDF2 15%, #FFE98A 60%, rgba(255, 233, 138, 0) 100%);
+      box-shadow: 0 0 10px 3px rgba(255, 233, 138, 0.7);
+      pointer-events: none;
+      animation: driftUp var(--dur, 9s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Honk Pop Toast Animation */
+    @keyframes honkBounce {
+      0% { transform: scale(0.5) rotate(-8deg); opacity: 0; }
+      50% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+      75% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .honk-pop {
+      animation: honkBounce 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Goose Waddle Animation for !honk */
+    @keyframes gooseWaddle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-14deg) translateY(-5px); }
+      45% { transform: rotate(12deg) translateY(-2px); }
+      70% { transform: rotate(-10deg) translateY(-4px); }
+      90% { transform: rotate(6deg) translateY(0); }
+    }
+    .goose-waddle {
+      animation: gooseWaddle 0.55s ease-in-out;
+    }
+
+    /* Washi-Tape Corners & Sketchbook Tilt for Gallery Frames */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 72px;
+      height: 18px;
+      background: rgba(62, 213, 152, 0.75);
+      border: 1.5px solid rgba(21, 42, 27, 0.5);
+      border-radius: 4px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .washi-tape.alt-firefly {
+      background: rgba(255, 233, 138, 0.85);
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+    .washi-tape.alt-ice {
+      background: rgba(168, 230, 255, 0.8);
+      transform: translateX(-50%) rotate(-2deg);
+    }
+
+    .sketchbook-tilt-left {
+      transform: rotate(-1.2deg);
+    }
+    .sketchbook-tilt-right {
+      transform: rotate(1.2deg);
+    }
+    .gallery-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    /* Masonry Column Helper */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      background-color: #22B573;
+      color: #152A1B;
+      box-shadow: 0 2px 10px rgba(62, 213, 152, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint selection:text-deepframe">
+
+  <!-- Decorative Crystal Shard Silhouette Motifs in Background Corners -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-20" aria-hidden="true">
+    <svg class="absolute -top-8 -left-8 w-56 h-56 text-iceblue" viewBox="0 0 200 200" fill="none">
+      <polygon points="40,10 68,45 55,120 22,95" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2"/>
+      <polygon points="85,20 112,65 92,140 65,110" fill="#3ED598" fill-opacity="0.25" stroke="#A8E6FF" stroke-width="2"/>
+    </svg>
+    <svg class="absolute -bottom-10 -right-10 w-64 h-64 text-iceblue" viewBox="0 0 200 200" fill="none">
+      <polygon points="150,190 120,145 140,70 175,105" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/>
+      <polygon points="105,185 82,135 102,80 128,115" fill="#154C52" fill-opacity="0.5" stroke="#A8E6FF" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- Reusable Tiny Three-Toed Webbed Goose Footprint Symbol -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="goose-footprint" viewBox="0 0 24 24">
+        <!-- Heel & Webbed Three-Toed Print -->
+        <path d="M12 21 C10.6 21 10 19.6 10.6 17.6 L6.2 10.4 C5.6 9.3 6.5 8.1 7.6 8.7 L9.8 10.2 L11.1 5.2 C11.4 3.9 12.6 3.9 12.9 5.2 L14.2 10.2 L16.4 8.7 C17.5 8.1 18.4 9.3 17.8 10.4 L13.4 17.6 C14 19.6 13.4 21 12 21 Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 px-3 pt-3 sm:px-6">
+    <nav class="max-w-6xl mx-auto bg-deepframe/95 backdrop-blur-md border-2 border-wood rounded-3xl px-4 py-2.5 shadow-wood-frame flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- Brand / Crystal Emblem + Actual Logo Image -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-2xl bg-deepteal border-2 border-iceblue/60 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform shrink-0">
+      <!-- Brand / Crystal Emblem + Logo Placeholder Slot -->
+      <a href="#home" class="flex items-center gap-2.5 group focus:outline-none">
+        <span class="w-9 h-9 rounded-2xl bg-deepteal border-2 border-iceblue/60 flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform shrink-0">
+          <!-- Crystal Shard SVG Icon -->
+          <svg class="w-5 h-5 text-iceblue" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L17 8L15 21L12 22L9 21L7 8L12 2Z" fill="#A8E6FF"/>
+            <path d="M12 2L17 8L12 11V2Z" fill="#FFF6E0" fill-opacity="0.6"/>
+          </svg>
+        </span>
+        <span class="h-10 sm:h-11 w-44 sm:w-52 rounded-xl border-2 border-dashed border-mint/60 bg-forest/50 flex items-center justify-center px-2.5 text-center text-[10px] sm:text-[11px] font-semibold text-cream/80 leading-tight shrink-0">
+          AmaDerrp logo (real PNG drops in at build)
+        </span>
+      </a>
+
+      <!-- Navigation Links (Desktop & Mobile Horizontal Wrap) -->
+      <div class="flex flex-wrap items-center gap-1 sm:gap-1.5 order-3 sm:order-2 w-full sm:w-auto justify-center pt-1.5 sm:pt-0 border-t sm:border-t-0 border-forest">
+        <a href="#home" data-nav="home" class="nav-link active px-3 py-1.5 rounded-2xl text-sm font-display font-semibold text-cream/90 hover:text-cream hover:bg-forest transition-all">Home</a>
+        <a href="#schedule" data-nav="schedule" class="nav-link px-3 py-1.5 rounded-2xl text-sm font-display font-semibold text-cream/90 hover:text-cream hover:bg-forest transition-all">Schedule</a>
+        <a href="#gallery" data-nav="gallery" class="nav-link px-3 py-1.5 rounded-2xl text-sm font-display font-semibold text-cream/90 hover:text-cream hover:bg-forest transition-all">Gallery</a>
+        <a href="#commissions" data-nav="commissions" class="nav-link px-3 py-1.5 rounded-2xl text-sm font-display font-semibold text-cream/90 hover:text-cream hover:bg-forest transition-all">Commissions</a>
+        <a href="#community" data-nav="community" class="nav-link px-3 py-1.5 rounded-2xl text-sm font-display font-semibold text-cream/90 hover:text-cream hover:bg-forest transition-all">About</a>
+      </div>
+
+      <!-- Interactive !honk Chaos Button (Pink Chaos Accent) -->
+      <div class="order-2 sm:order-3 flex items-center gap-2">
+        <button id="honk-btn" type="button" title="Trigger chat command !honk" class="px-3.5 py-1.5 rounded-2xl bg-pinkchaos hover:bg-pinkchaos/90 active:scale-95 text-cream font-display font-bold text-sm shadow-pink-pop border border-cream/30 flex items-center gap-1.5 transition-all cursor-pointer">
+          <span>🪿</span>
+          <span>!honk</span>
+          <span id="honk-counter" class="ml-0.5 px-1.5 py-0.5 bg-deepframe/50 rounded-xl text-xs text-firefly font-mono">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Floating !honk Chaos Toast Container -->
+  <div id="honk-stage" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2 pointer-events-none"></div>
+
+  <!-- Subtle Cursor-Following Firefly -->
+  <div id="cursor-firefly" class="fixed top-0 left-0 w-3.5 h-3.5 rounded-full bg-firefly pointer-events-none z-40 opacity-80 transition-opacity duration-300 hidden sm:block" style="box-shadow: 0 0 14px 4px rgba(255, 233, 138, 0.8);" aria-hidden="true"></div>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-20 space-y-14 sm:space-y-20 pt-6 sm:pt-10">
+
+    <!-- Wandering Trail of Goose Footprints (Margins, Gutters & Section Borders Only) -->
+    <div class="pointer-events-none select-none" aria-hidden="true">
+      <!-- Start near Hero Goose Mascot, stepping down right gutter -->
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-2 right-2 sm:right-3 rotate-[165deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-9 right-5 sm:right-6 rotate-[190deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-16 right-1.5 sm:right-2 rotate-[168deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-24 right-4 sm:right-5 rotate-[185deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[18%] right-1 sm:right-2 rotate-[172deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[21%] right-3 sm:right-4 rotate-[188deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Crossing #1: Between Hero & Schedule across the open forest gap -->
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[25.5%] right-[22%] rotate-[242deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[26.1%] right-[34%] rotate-[260deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[25.7%] left-[44%] rotate-[248deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[26.3%] left-[28%] rotate-[264deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[26.8%] left-[12%] rotate-[235deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Stepping down left margin beside Schedule & Gallery -->
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[32%] left-1 sm:left-2 rotate-[170deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[36%] left-3 sm:left-4 rotate-[192deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[41%] left-1 sm:left-2 rotate-[168deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Crossing #2: Between Schedule & Gallery across the open forest gap -->
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[45.2%] left-[18%] rotate-[110deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[45.8%] left-[33%] rotate-[92deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[45.3%] right-[42%] rotate-[108deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[45.9%] right-[24%] rotate-[90deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[46.4%] right-[8%] rotate-[125deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Stepping down right margin beside Gallery & Commissions -->
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[54%] right-1 sm:right-2 rotate-[172deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[61%] right-3 sm:right-4 rotate-[190deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[68%] right-1.5 sm:right-2.5 rotate-[170deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Crossing #3: Between Commissions & About across the open forest gap -->
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[82.2%] right-[16%] rotate-[245deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[82.8%] right-[34%] rotate-[262deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[82.3%] left-[38%] rotate-[248deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[82.9%] left-[19%] rotate-[260deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+
+      <!-- Final steps down left margin ending right at the sleeping Footer Goose -->
+      <svg class="w-4 h-4 text-cream opacity-20 absolute top-[89%] left-2 sm:left-4 rotate-[172deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-15 absolute top-[94%] left-4 sm:left-7 rotate-[188deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+      <svg class="w-4 h-4 text-cream opacity-20 absolute bottom-2 left-6 sm:left-10 rotate-[165deg]" viewBox="0 0 24 24"><use href="#goose-footprint"/></svg>
+    </div>
+
+    <!-- =========================================================
+         1. HOME / HERO SECTION (Crystal Woods + Full-Body Framed Card + Peeking Goose)
+         ========================================================= -->
+    <section id="home" class="scroll-mt-24 space-y-6">
+      <div class="relative rounded-3xl bg-gradient-to-br from-deepframe via-deepframe to-deepteal border-2 border-wood/80 p-6 sm:p-10 lg:p-12 shadow-wood-frame overflow-visible">
+        
+        <!-- Firefly Sparkle Layer in Hero Background -->
+        <div id="hero-fireflies" class="absolute inset-0 rounded-3xl pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+        <!-- Decorative Background Crystal Shards inside Hero -->
+        <svg class="absolute bottom-0 left-6 w-40 h-32 text-iceblue/15 pointer-events-none" viewBox="0 0 160 120" fill="currentColor" aria-hidden="true">
+          <polygon points="20,120 35,45 55,120"/>
+          <polygon points="50,120 75,20 98,120"/>
+          <polygon points="90,120 115,60 132,120"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Left Column: Headline, Status Pill, CTA Buttons -->
+          <div class="lg:col-span-7 space-y-6 text-left">
+            
+            <!-- Commissions OPEN on VGen Pill -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-pillgreen text-deepframe font-display font-bold text-sm sm:text-base shadow-lg border border-mint">
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-firefly opacity-90"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-cream"></span>
+              </span>
+              <span>Commissions OPEN on VGen</span>
+              <svg class="w-4 h-4 text-deepframe" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+              </svg>
+            </div>
+
+            <!-- Headline -->
+            <div class="space-y-3">
+              <p class="text-iceblue font-bold uppercase tracking-widest text-xs sm:text-sm flex items-center gap-2">
+                <span>✦</span> COZY, CHAOS FILLED ILLUSTRATION & CRYPTID LORE
+              </p>
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-cream leading-tight">
+                Welcome to the <span class="text-mint">Derrpy Woods</span> of
+                <span class="block pt-3">
+                  <span class="w-full max-w-sm aspect-[2.6/1] rounded-2xl border-2 border-dashed border-mint/70 bg-forest/45 flex items-center justify-center px-4 text-center font-body font-semibold text-xs sm:text-sm text-cream/85 tracking-normal">
+                    AmaDerrp logo (real PNG drops in at build)
+                  </span>
+                </span>
+              </h1>
+              <p class="text-cream/85 text-base sm:text-lg max-w-xl leading-relaxed">
+                Pull up a mossy log by the fireflies! Come hang out for character designs, glowing cryptid field journals, and frequent interruptions from an unhinged goose (<code class="px-2 py-0.5 rounded-lg bg-pinkchaos/25 text-pinkchaos font-bold border border-pinkchaos/40">!honk</code>).
+              </p>
+            </div>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-mint hover:bg-pillgreen active:scale-95 text-deepframe font-display font-bold text-base sm:text-lg shadow-lg shadow-mint/20 border-2 border-cream/30 flex items-center gap-2.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 3h17v11l-4 4h-4l-3 3H7v-3H4V3zm15 10V5H6v11h3v2.5L11.5 16H16l3-3zm-5-5h2v4h-2V8zm-4 0h2v4h-2V8z"/>
+                </svg>
+                <span>Watch on Twitch</span>
+              </a>
+
+              <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-cream hover:bg-paper active:scale-95 text-deepframe font-display font-bold text-base sm:text-lg shadow-lg border-2 border-wood flex items-center gap-2.5 transition-all">
+                <span>✨</span>
+                <span>Commissions</span>
+              </a>
+            </div>
+
+            <!-- Quick Forest Motifs Bar -->
+            <div class="pt-2 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-cream/80 font-semibold">
+              <span class="px-3 py-1 rounded-xl bg-forest/80 border border-iceblue/30 text-iceblue flex items-center gap-1.5">
+                <span>💎</span> CHAOS, HONKS & LORE
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-forest/80 border border-firefly/30 text-firefly flex items-center gap-1.5">
+                <span>✨</span> Firefly Dusk Vibes
+              </span>
+              <span class="px-3 py-1 rounded-xl bg-burgundy/60 border border-pinkchaos/40 text-cream flex items-center gap-1.5">
+                <span>🪿</span> Certified Goose Chaos
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Column: Tall Framed Full-Body Character Card + Peeking Goose Mascot -->
+          <div class="lg:col-span-5 flex justify-center relative pt-6 lg:pt-0">
+            
+            <!-- Cartoon Goose Co-Star Peeking from Behind the Hero Frame + Speech Bubble -->
+            <div class="goose-mascot-instance absolute -top-6 sm:-top-8 right-1 sm:right-3 z-20 flex flex-col items-end pointer-events-none select-none">
+              <!-- Speech Bubble -->
+              <div class="relative mb-1 px-3 py-1.5 rounded-2xl bg-cream border-2 border-wood shadow-md text-xs font-display font-bold text-deepframe whitespace-nowrap">
+                <span id="hero-goose-bubble">honk. (translation: welcome in)</span>
+                <span class="absolute -bottom-2 right-6 w-3 h-3 bg-cream border-r-2 border-b-2 border-wood rotate-45"></span>
+              </div>
+              <!-- Cartoon Goose SVG (Party hat toggled via .goose-party-hat) -->
+              <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_4px_8px_rgba(10,22,14,0.65)]" viewBox="0 0 80 80" fill="none" aria-label="Cartoon goose co-star">
+                <!-- Party Hat (Hidden until 10th honk) -->
+                <g class="goose-party-hat hidden">
+                  <polygon points="44,4 35,20 53,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+                  <circle cx="44" cy="4" r="3" fill="#FFE98A" stroke="#152A1B" stroke-width="2"/>
+                </g>
+                <!-- Goose Neck & Head -->
+                <path d="M32 74 C32 54, 34 38, 36 26 C37 19, 43 16, 48 18 C52 20, 53 25, 50 30 C47 36, 48 54, 52 74 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Warm Beak -->
+                <path d="M50 22 L64 24 L50 28 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+                <!-- Mischievous Dot Eye -->
+                <circle cx="45" cy="22" r="2.2" fill="#152A1B"/>
+                <!-- Tiny Pink Blush -->
+                <circle cx="43" cy="26" r="2" fill="#E7549A"/>
+              </svg>
+            </div>
+
+            <!-- Tall Wooden Framed Placeholder Art (Never Cropped, Clean) -->
+            <div class="relative z-10 w-full max-w-sm rounded-3xl p-3 bg-wooddark wood-frame">
+              <!-- Inner Cream Matting -->
+              <div class="relative w-full aspect-[3/5] rounded-2xl bg-gradient-to-b from-deepteal via-forest to-deepframe border-2 border-cream/30 flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                
+                <!-- Decorative Corner Crystal Shards -->
+                <svg class="absolute top-3 left-3 w-7 h-7 text-iceblue/70" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="4,2 14,6 8,18 2,12"/>
+                </svg>
+                <svg class="absolute top-3 right-3 w-7 h-7 text-iceblue/70" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="20,2 10,6 16,18 22,12"/>
+                </svg>
+
+                <!-- Center Full-Body Character Placeholder -->
+                <div class="my-auto px-5 py-7 rounded-2xl bg-cream/95 text-deepframe border-2 border-wood shadow-lg space-y-2.5">
+                  <div class="w-14 h-14 mx-auto rounded-2xl bg-mint/30 border border-pillgreen flex items-center justify-center text-2xl">
+                    🎨
+                  </div>
+                  <p class="font-display font-bold text-lg sm:text-xl text-deepframe leading-snug">
+                    AmaDerrp character — full body, never crop
+                  </p>
+                  <span class="inline-block px-3 py-1 rounded-xl bg-pinkchaos/15 text-pinkchaos border border-pinkchaos/30 text-xs font-bold">
+                    + Pocket Goose Companion
+                  </span>
+                </div>
+
+                <!-- Easter Egg #1: Tiny Frog Doodle in Hero Frame Bottom Corner -->
+                <span class="easter-critter absolute bottom-3 left-3.5 text-base opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found a tiny frog! (1/6)">🐸</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Next Stream Card Directly Under the Hero -->
+      <div class="rounded-3xl bg-deepframe border-2 border-wood shadow-wood-frame px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-cream">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-mint/20 border border-mint text-firefly flex items-center justify-center text-xl shrink-0">
+            📡
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-pillgreen text-deepframe text-[11px] font-extrabold uppercase tracking-wider">Next Stream</span>
+              <span class="text-xs font-bold text-firefly">5:00–10:00 PM ET</span>
+            </div>
+            <p class="font-display font-bold text-lg sm:text-xl text-cream mt-0.5">
+              Tue Adventure Tuesday / Thu Flex / Sun Art n Goose Shenanigans
+            </p>
+          </div>
+        </div>
+        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-mint hover:bg-pillgreen text-deepframe font-display font-bold text-sm border border-cream/30 shadow-md shrink-0 text-center transition-all">
+          Set Reminder on Twitch ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Hand-Drawn Squiggle Divider -->
+    <div class="flex justify-center" aria-hidden="true">
+      <svg class="w-64 sm:w-96 h-6 text-mint/50" viewBox="0 0 360 24" fill="none">
+        <path d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         2. SCHEDULE STRIP (Deep Frame + Marks + Drifting Fireflies)
+         ========================================================= -->
+    <section id="schedule" class="scroll-mt-24">
+      <div class="dark-firefly-zone relative bg-deepframe rounded-3xl p-6 sm:p-8 wood-frame overflow-hidden">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-wood/50">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-deepteal text-iceblue text-xs font-bold uppercase tracking-wider mb-1.5">
+              Weekly Forest Broadcasts
+            </span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-cream">
+              Stream Schedule
+            </h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-forest border border-firefly/40 text-firefly font-display font-semibold text-sm sm:text-base self-start sm:self-auto">
+            <span>🕒</span>
+            <span>All Streams: 5:00–10:00 PM ET</span>
+          </div>
+        </div>
+
+        <!-- 3-Day Schedule Cards -->
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5 pt-6">
+          
+          <!-- Tuesday (Palette Mark) -->
+          <div class="rounded-2xl bg-cream text-deepframe p-5 wood-frame-thin flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-xl bg-pillgreen text-cream font-display font-bold text-sm flex items-center gap-1.5">
+                  <span>🎨</span> TUESDAY
+                </span>
+                <span class="text-xs font-extrabold text-wood bg-paper px-2.5 py-1 rounded-lg border border-wood/30">
+                  5:00–10:00 PM ET
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-deepframe pt-1">
+                Adventure Tuesday (Art)
+              </h3>
+              <p class="text-sm text-deepframe/80">
+                Worldbuilding, crystal forest environments, and character concept expeditions with cozy lo-fi beats.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-wood/20 flex items-center justify-between text-xs font-bold text-forest">
+              <span>🎨 Category: Art</span>
+              <!-- Easter Egg #2: Tiny Duck Doodle -->
+              <span class="easter-critter opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found a tiny duck! (2/6)">🦆</span>
+            </div>
+          </div>
+
+          <!-- Thursday (Moon Mark) -->
+          <div class="rounded-2xl bg-cream text-deepframe p-5 wood-frame-thin flex flex-col justify-between hover:-translate-y-1 transition-transform">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-xl bg-deepteal text-iceblue font-display font-bold text-sm flex items-center gap-1.5">
+                  <span>🌙</span> THURSDAY
+                </span>
+                <span class="text-xs font-extrabold text-wood bg-paper px-2.5 py-1 rounded-lg border border-wood/30">
+                  5:00–10:00 PM ET
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-deepframe pt-1">
+                Flex / Art
+              </h3>
+              <p class="text-sm text-deepframe/80">
+                Commission rendering, cryptid journal pages, or spontaneous cozy indie games when the wrist needs a break.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-wood/20 flex items-center justify-between text-xs font-bold text-deepteal">
+              <span>🌙 Category: Art / Flex</span>
+              <!-- Easter Egg #3: Tiny Capybara Doodle -->
+              <span class="easter-critter opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found a chill capybara! (3/6)">🦫</span>
+            </div>
+          </div>
+
+          <!-- Sunday (Goose Mark + Pink Chaos Highlight) -->
+          <div class="rounded-2xl bg-cream text-deepframe p-5 border-4 border-pinkchaos shadow-pink-pop flex flex-col justify-between hover:-translate-y-1 transition-transform relative overflow-hidden">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-xl bg-pinkchaos text-cream font-display font-bold text-sm flex items-center gap-1.5">
+                  <span>🪿</span> SUNDAY
+                </span>
+                <span class="text-xs font-extrabold text-burgundy bg-pinkchaos/15 px-2.5 py-1 rounded-lg border border-pinkchaos/30">
+                  5:00–10:00 PM ET
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-deepframe pt-1">
+                Art n Goose Shenanigans
+              </h3>
+              <p class="text-sm text-deepframe/80">
+                Maximum chat redeems, cursed doodle requests, Bits ladder derps, and peak <code class="text-pinkchaos font-bold">!honk</code> energy.
+              </p>
+            </div>
+            <div class="pt-4 mt-4 border-t border-pinkchaos/20 flex items-center justify-between text-xs font-bold text-pinkchaos">
+              <span>🪿 Category: Chaos & Art</span>
+              <span>🔥 Peak Honks</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Hand-Drawn Squiggle Divider -->
+    <div class="flex justify-center" aria-hidden="true">
+      <svg class="w-64 sm:w-96 h-6 text-mint/50" viewBox="0 0 360 24" fill="none">
+        <path d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         3. GALLERY SECTION (Masonry Grid of 9 Wood-Framed Works + Sitting Goose)
+         ========================================================= -->
+    <section id="gallery" class="scroll-mt-24 space-y-6 relative pt-6">
+      
+      <!-- Cartoon Goose Mascot Sitting on the Gallery Header -->
+      <div class="goose-mascot-instance absolute -top-2 right-8 z-20 pointer-events-none select-none" aria-hidden="true">
+        <svg class="w-14 h-14 drop-shadow-[0_4px_8px_rgba(10,22,14,0.65)]" viewBox="0 0 80 80" fill="none">
+          <g class="goose-party-hat hidden">
+            <polygon points="44,4 35,20 53,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="44" cy="4" r="3" fill="#FFE98A" stroke="#152A1B" stroke-width="2"/>
+          </g>
+          <!-- Plump Sitting Goose Body -->
+          <path d="M22 68 C20 54, 32 48, 42 48 L42 26 C42 19, 47 16, 52 18 C56 20, 57 25, 54 30 C52 34, 52 46, 56 54 C60 62, 54 70, 40 70 C28 70, 23 70, 22 68 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M54 22 L67 24 L54 28 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="49" cy="22" r="2.2" fill="#152A1B"/>
+        </svg>
+      </div>
+
+      <!-- Gallery Header & Filter Controls -->
+      <div class="dark-firefly-zone relative bg-deepframe rounded-3xl p-6 sm:p-8 wood-frame flex flex-col md:flex-row md:items-center justify-between gap-4 overflow-hidden">
+        <div class="relative z-10">
+          <span class="text-mint text-xs font-bold uppercase tracking-widest">Framed Forest Wall</span>
+          <h2 class="font-display font-bold text-3xl text-cream mt-0.5">
+            Sketchbook & Lore Gallery
+          </h2>
+          <p class="text-cream/75 text-sm mt-1">
+            Browse framed placeholder pieces by category — click any filter pill below.
+          </p>
+        </div>
+
+        <!-- Working Filter Buttons -->
+        <div id="gallery-filters" class="relative z-10 flex flex-wrap gap-2" role="tablist" aria-label="Artwork Categories">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-2xl font-display font-bold text-sm bg-mint text-deepframe shadow-md transition-all cursor-pointer">
+            All (9)
+          </button>
+          <button type="button" data-filter="Character Design" class="filter-btn px-4 py-2 rounded-2xl font-display font-bold text-sm bg-forest text-cream hover:bg-pillgreen hover:text-deepframe border border-wood/60 transition-all cursor-pointer">
+            Character Design
+          </button>
+          <button type="button" data-filter="Cryptid Journals" class="filter-btn px-4 py-2 rounded-2xl font-display font-bold text-sm bg-forest text-cream hover:bg-pillgreen hover:text-deepframe border border-wood/60 transition-all cursor-pointer">
+            Cryptid Journals
+          </button>
+          <button type="button" data-filter="Derp Doodles" class="filter-btn px-4 py-2 rounded-2xl font-display font-bold text-sm bg-forest text-cream hover:bg-pinkchaos hover:text-cream border border-wood/60 transition-all cursor-pointer">
+            Derp Doodles
+          </button>
+        </div>
+      </div>
+
+      <!-- Masonry Grid of 9 Framed Placeholder Artworks -->
+      <div id="gallery-grid" class="masonry-grid pt-2">
+        
+        <!-- Artwork 1: Character Design -->
+        <article data-category="Character Design" class="gallery-card sketchbook-tilt-left masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape"></span>
+          <div class="w-full h-72 rounded-2xl bg-gradient-to-br from-deepteal to-forest border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-mint text-deepframe font-bold text-xs">Character Design</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🧝‍♀️</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #01]</p>
+              <p class="text-xs text-cream/85 font-semibold">Moss Warden — Full Turnaround Sheet</p>
+            </div>
+            <span class="text-[11px] font-mono text-iceblue/80 text-right">3:4 Tall Canvas</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Crystal Stag Ranger</h3>
+            <span class="text-xs font-bold text-wood">2026</span>
+          </div>
+        </article>
+
+        <!-- Artwork 2: Cryptid Journals -->
+        <article data-category="Cryptid Journals" class="gallery-card sketchbook-tilt-right masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-firefly"></span>
+          <div class="w-full h-56 rounded-2xl bg-deepframe border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-iceblue text-deepframe font-bold text-xs">Cryptid Journals</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🦋</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #02]</p>
+              <p class="text-xs text-cream/85 font-semibold">Field Entry #14: Lantern-Winged Moth</p>
+            </div>
+            <span class="text-[11px] font-mono text-firefly/80 text-right">4:3 Field Page</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Dusk Moth Anatomy</h3>
+            <span class="text-xs font-bold text-wood">Journal</span>
+          </div>
+        </article>
+
+        <!-- Artwork 3: Derp Doodles -->
+        <article data-category="Derp Doodles" class="gallery-card sketchbook-tilt-left masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-ice"></span>
+          <div class="w-full h-64 rounded-2xl bg-burgundy border-2 border-pinkchaos/60 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-pinkchaos text-cream font-bold text-xs">Derp Doodles</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🪿</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #03]</p>
+              <p class="text-xs text-cream/90 font-semibold">500-Bit Redeem: Goose Stealing Stylus</p>
+            </div>
+            <span class="text-[11px] font-mono text-pinkchaos text-right">1:1 Chaos Square</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Peace Was Never !honk</h3>
+            <span class="text-xs font-bold text-pinkchaos">Chaos</span>
+          </div>
+        </article>
+
+        <!-- Artwork 4: Cryptid Journals -->
+        <article data-category="Cryptid Journals" class="gallery-card sketchbook-tilt-right masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape"></span>
+          <div class="w-full h-80 rounded-2xl bg-forest border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-iceblue text-deepframe font-bold text-xs">Cryptid Journals</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🍄</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #04]</p>
+              <p class="text-xs text-mint font-semibold">Sprout Blob & Glowing Mycelium Map</p>
+            </div>
+            <span class="text-[11px] font-mono text-iceblue/80 text-right">2:3 Double Spread</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Whispering Fen Sighting</h3>
+            <span class="text-xs font-bold text-wood">Journal</span>
+          </div>
+        </article>
+
+        <!-- Artwork 5: Character Design -->
+        <article data-category="Character Design" class="gallery-card sketchbook-tilt-left masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-firefly"></span>
+          <div class="w-full h-60 rounded-2xl bg-deepteal border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-mint text-deepframe font-bold text-xs">Character Design</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🔮</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #05]</p>
+              <p class="text-xs text-cream/85 font-semibold">Crystal Alchemist — Expression Sheet</p>
+            </div>
+            <span class="text-[11px] font-mono text-mint text-right">4:3 Bust Sheet</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Shard Weaver Expressions</h3>
+            <!-- Easter Egg #4: Tiny Cat Doodle in Gallery Corner -->
+            <span class="easter-critter text-sm opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found a sleepy cat! (4/6)">🐱</span>
+          </div>
+        </article>
+
+        <!-- Artwork 6: Derp Doodles (FIXED: 500-Bit Coloured Doodle label) -->
+        <article data-category="Derp Doodles" class="gallery-card sketchbook-tilt-right masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-ice"></span>
+          <div class="w-full h-52 rounded-2xl bg-gradient-to-tr from-burgundy to-deepframe border-2 border-pinkchaos/60 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-pinkchaos text-cream font-bold text-xs">Derp Doodles</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🐸</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #06]</p>
+              <p class="text-xs text-cream/90 font-semibold">500-Bit Coloured Doodle: Frog in a Wizard Hat</p>
+            </div>
+            <span class="text-[11px] font-mono text-firefly text-right">Coloured Sketch</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Pondering The Orb</h3>
+            <span class="text-xs font-bold text-pinkchaos">500 Bits</span>
+          </div>
+        </article>
+
+        <!-- Artwork 7: Character Design -->
+        <article data-category="Character Design" class="gallery-card sketchbook-tilt-left masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape"></span>
+          <div class="w-full h-72 rounded-2xl bg-gradient-to-b from-forest to-deepframe border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-mint text-deepframe font-bold text-xs">Character Design</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🦊</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #07]</p>
+              <p class="text-xs text-cream/85 font-semibold">Forest Spirit — Outfit Variants A & B</p>
+            </div>
+            <span class="text-[11px] font-mono text-iceblue/80 text-right">3:4 Full Outfit</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Starlight Lantern Fox</h3>
+            <span class="text-xs font-bold text-wood">Concept</span>
+          </div>
+        </article>
+
+        <!-- Artwork 8: Derp Doodles -->
+        <article data-category="Derp Doodles" class="gallery-card sketchbook-tilt-right masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-firefly"></span>
+          <div class="w-full h-64 rounded-2xl bg-deepframe border-2 border-pinkchaos/60 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-pinkchaos text-cream font-bold text-xs">Derp Doodles</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">🍞</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #08]</p>
+              <p class="text-xs text-cream/90 font-semibold">1,000-Bit Full Derp: Goose Bread Loaf</p>
+            </div>
+            <span class="text-[11px] font-mono text-pinkchaos text-right">Full Rendered Derp</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">The Forbidden Sourdough</h3>
+            <span class="text-xs font-bold text-pinkchaos">1k Bits</span>
+          </div>
+        </article>
+
+        <!-- Artwork 9: Cryptid Journals -->
+        <article data-category="Cryptid Journals" class="gallery-card sketchbook-tilt-left masonry-item relative rounded-3xl p-3 bg-paper text-deepframe wood-frame-thin transition-all duration-300">
+          <span class="washi-tape alt-ice"></span>
+          <div class="w-full h-60 rounded-2xl bg-deepteal border-2 border-wood/40 p-4 flex flex-col justify-between text-cream relative overflow-hidden">
+            <span class="self-start px-3 py-1 rounded-xl bg-iceblue text-deepframe font-bold text-xs">Cryptid Journals</span>
+            <div class="text-center my-auto space-y-1.5">
+              <div class="text-3xl">💎</div>
+              <p class="font-display font-bold text-lg text-firefly">[Placeholder Art #09]</p>
+              <p class="text-xs text-cream/85 font-semibold">Geode Turtle — Mineral Growth Notes</p>
+            </div>
+            <span class="text-[11px] font-mono text-iceblue/80 text-right">4:3 Research Note</span>
+          </div>
+          <div class="pt-3 px-1 flex items-center justify-between">
+            <h3 class="font-display font-bold text-deepframe">Quartz Shell Tortoise</h3>
+            <!-- Easter Egg #5: Tiny Dog Doodle in Gallery Corner -->
+            <span class="easter-critter text-sm opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found a happy pup! (5/6)">🐶</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Hand-Drawn Squiggle Divider -->
+    <div class="flex justify-center" aria-hidden="true">
+      <svg class="w-64 sm:w-96 h-6 text-mint/50" viewBox="0 0 360 24" fill="none">
+        <path d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         4. COMMISSIONS SECTION (Wood-Framed Cream Cards + VGen-Only Links)
+         ========================================================= -->
+    <section id="commissions" class="scroll-mt-24 space-y-8">
+      <div class="bg-cream text-deepframe rounded-3xl p-6 sm:p-10 wood-frame space-y-8">
+        
+        <!-- Header & VGen Notice -->
+        <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-wood/25 pb-6">
+          <!-- Subtle darker green goose prints along bottom border of cream card -->
+          <svg class="w-3.5 h-3.5 text-forest opacity-25 absolute bottom-1 right-12 rotate-[255deg] pointer-events-none" viewBox="0 0 24 24" aria-hidden="true"><use href="#goose-footprint"/></svg>
+          <svg class="w-3.5 h-3.5 text-forest opacity-20 absolute bottom-2 right-20 rotate-[272deg] pointer-events-none" viewBox="0 0 24 24" aria-hidden="true"><use href="#goose-footprint"/></svg>
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pillgreen/20 text-forest font-bold text-xs border border-pillgreen/40">
+              <span>●</span> Verified VGen Artist
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-deepframe">
+              Art Commissions & Stream Bits
+            </h2>
+            <p class="text-deepframe/80 text-sm sm:text-base">
+              All personal commissions are booked safely through VGen with clear progress milestones.
+            </p>
+          </div>
+
+          <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-2xl bg-pillgreen hover:bg-mint active:scale-95 text-deepframe font-display font-bold text-base shadow-md border-2 border-deepframe/20 flex items-center justify-center gap-2 transition-all self-start lg:self-auto">
+            <span>Open VGen Shop</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- 3 Commission Tiers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Tier 1: Headshot / PFP -->
+          <div class="rounded-3xl bg-paper border-3 border-wood p-6 flex flex-col justify-between shadow-md">
+            <div class="space-y-4">
+              <!-- Coloured Placeholder Box -->
+              <div class="w-full h-36 rounded-2xl bg-gradient-to-br from-deepteal to-forest border-2 border-wood/50 flex flex-col items-center justify-center text-cream p-3 text-center">
+                <span class="text-2xl mb-1">✨</span>
+                <span class="font-display font-bold text-sm text-firefly">[Headshot / PFP Sample]</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-display font-bold text-xl text-deepframe">Headshot / PFP</h3>
+                <span class="font-display font-bold text-2xl text-pillgreen">from $30</span>
+              </div>
+              <ul class="text-sm text-deepframe/80 space-y-1.5">
+                <li>• Shoulder-up expressive portrait</li>
+                <li>• Simple firefly or crystal backdrop</li>
+                <li>• High-res square PNG for icons</li>
+              </ul>
+            </div>
+            <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3 px-4 rounded-2xl bg-forest hover:bg-deepframe text-cream font-display font-bold text-center text-sm border-2 border-wood transition-colors block">
+              Request on VGen ↗
+            </a>
+          </div>
+
+          <!-- Tier 2: Bust-up -->
+          <div class="rounded-3xl bg-paper border-4 border-mint p-6 flex flex-col justify-between shadow-lg relative">
+            <span class="absolute -top-3.5 right-5 px-3 py-0.5 rounded-full bg-mint text-deepframe font-display font-bold text-xs border border-deepframe/20">
+              MOST POPULAR
+            </span>
+            <div class="space-y-4">
+              <!-- Coloured Placeholder Box -->
+              <div class="w-full h-36 rounded-2xl bg-gradient-to-br from-forest to-deepframe border-2 border-wood/50 flex flex-col items-center justify-center text-cream p-3 text-center">
+                <span class="text-2xl mb-1">🌿</span>
+                <span class="font-display font-bold text-sm text-mint">[Bust-up Sample]</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-display font-bold text-xl text-deepframe">Bust-up</h3>
+                <span class="font-display font-bold text-2xl text-pillgreen">from $50</span>
+              </div>
+              <ul class="text-sm text-deepframe/80 space-y-1.5">
+                <li>• Chest-up pose with hand gestures</li>
+                <li>• Detailed outfit & accessory rendering</li>
+                <li>• Transparent + glow-framed versions</li>
+              </ul>
+            </div>
+            <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3 px-4 rounded-2xl bg-pillgreen hover:bg-mint text-deepframe font-display font-bold text-center text-sm border-2 border-deepframe/20 transition-colors block">
+              Request on VGen ↗
+            </a>
+          </div>
+
+          <!-- Tier 3: Full Body -->
+          <div class="rounded-3xl bg-paper border-3 border-wood p-6 flex flex-col justify-between shadow-md">
+            <div class="space-y-4">
+              <!-- Coloured Placeholder Box -->
+              <div class="w-full h-36 rounded-2xl bg-gradient-to-br from-deepframe to-deepteal border-2 border-wood/50 flex flex-col items-center justify-center text-cream p-3 text-center">
+                <span class="text-2xl mb-1">💎</span>
+                <span class="font-display font-bold text-sm text-iceblue">[Full Body Sample]</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-display font-bold text-xl text-deepframe">Full Body</h3>
+                <span class="font-display font-bold text-2xl text-pillgreen">from $80</span>
+              </div>
+              <ul class="text-sm text-deepframe/80 space-y-1.5">
+                <li>• Complete head-to-toe character art</li>
+                <li>• Dynamic stance + familiar/prop</li>
+                <li>• Ideal for OC refs & PNGTubers</li>
+              </ul>
+            </div>
+            <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-3 px-4 rounded-2xl bg-forest hover:bg-deepframe text-cream font-display font-bold text-center text-sm border-2 border-wood transition-colors block">
+              Request on VGen ↗
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Commercial Use Note -->
+        <div class="rounded-2xl bg-wood/15 border border-wood/40 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-sm font-bold text-deepframe flex items-center gap-2">
+            <span class="text-lg">📜</span>
+            <span>Commercial use needs a commercial licence.</span>
+          </p>
+          <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold uppercase tracking-wider text-forest underline hover:text-pillgreen">
+            View VGen Terms & Add-ons ↗
+          </a>
+        </div>
+
+        <!-- Live Stream Bits Ladder -->
+        <div class="dark-firefly-zone relative rounded-3xl bg-deepframe p-6 sm:p-8 border-2 border-wood text-cream space-y-5 overflow-hidden">
+          <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-pinkchaos font-bold text-xs uppercase tracking-widest">Live Twitch Chaotic Redeems</span>
+              <h3 class="font-display font-bold text-2xl text-cream">
+                Twitch Bits Derp Ladder 🪿
+              </h3>
+            </div>
+            <span class="text-xs text-firefly bg-forest px-3 py-1.5 rounded-xl border border-firefly/30">
+              Drawn live during Art n Goose Shenanigans!
+            </span>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 100 Bits -->
+            <div class="rounded-2xl bg-forest/90 border border-mint/40 p-4 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-mint/20 border border-mint flex flex-col items-center justify-center shrink-0">
+                <span class="font-display font-bold text-mint text-base leading-none">100</span>
+                <span class="text-[10px] font-bold text-cream/80 uppercase">Bits</span>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-cream">Derp Doodle</h4>
+                <p class="text-xs text-cream/80">Rapid 3-minute chaotic lineart sketch of your prompt.</p>
+              </div>
+            </div>
+
+            <!-- 500 Bits -->
+            <div class="rounded-2xl bg-forest/90 border border-iceblue/40 p-4 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-iceblue/20 border border-iceblue flex flex-col items-center justify-center shrink-0">
+                <span class="font-display font-bold text-iceblue text-base leading-none">500</span>
+                <span class="text-[10px] font-bold text-cream/80 uppercase">Bits</span>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-cream">Coloured Doodle</h4>
+                <p class="text-xs text-cream/80">Splashy flat-coloured derp creature or cursed emote idea.</p>
+              </div>
+            </div>
+
+            <!-- 1,000 Bits -->
+            <div class="rounded-2xl bg-burgundy/60 border border-pinkchaos/60 p-4 flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-pinkchaos/25 border border-pinkchaos flex flex-col items-center justify-center shrink-0">
+                <span class="font-display font-bold text-pinkchaos text-sm leading-none">1,000</span>
+                <span class="text-[10px] font-bold text-cream/80 uppercase">Bits</span>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-lg text-firefly">Full Derp Piece</h4>
+                <p class="text-xs text-cream/85">Shaded, framed, peak-chaos masterpiece immortalized in chat.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Hand-Drawn Squiggle Divider -->
+    <div class="flex justify-center" aria-hidden="true">
+      <svg class="w-64 sm:w-96 h-6 text-mint/50" viewBox="0 0 360 24" fill="none">
+        <path d="M4 12 Q 22 2, 40 12 T 76 12 T 112 12 T 148 12 T 184 12 T 220 12 T 256 12 T 292 12 T 328 12 T 356 12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         5. ABOUT & COMMUNITY SECTION (Real Bio + Art Gloop Discord + Sub Tiers)
+         ========================================================= -->
+    <section id="community" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left: Real Intro Bio + Art Gloop Discord Card -->
+      <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
+        
+        <!-- Bio Card (Real Intro) -->
+        <div class="relative bg-cream text-deepframe rounded-3xl p-6 sm:p-8 wood-frame space-y-4">
+          <!-- Subtle darker green goose prints tucked in bottom-right card margin -->
+          <svg class="w-3.5 h-3.5 text-forest opacity-25 absolute bottom-2.5 right-5 rotate-[172deg] pointer-events-none" viewBox="0 0 24 24" aria-hidden="true"><use href="#goose-footprint"/></svg>
+          <svg class="w-3.5 h-3.5 text-forest opacity-20 absolute bottom-6 right-8 rotate-[190deg] pointer-events-none" viewBox="0 0 24 24" aria-hidden="true"><use href="#goose-footprint"/></svg>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-forest text-firefly flex items-center justify-center text-2xl border-2 border-wood shrink-0">
+              🌿
+            </div>
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-wood">About the Artist</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-deepframe">Hey, I'm AmaDerrp!</h2>
+            </div>
+          </div>
+          <p class="text-deepframe/85 text-sm sm:text-base leading-relaxed">
+            Hi, I'm AmaDerrp! Just call me Derrp — I'm a Digital Artist with a Goose friend. I stream cozy art, character design, silly memes, and unplanned nonsense. Come join the party!
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1 rounded-xl bg-paper border border-wood/30 text-xs font-bold text-deepframe">🖌️ Clip Studio Paint</span>
+            <span class="px-3 py-1 rounded-xl bg-paper border border-wood/30 text-xs font-bold text-deepframe">🍵 Herbal Tea Powered</span>
+            <span class="px-3 py-1 rounded-xl bg-pinkchaos/15 border border-pinkchaos/30 text-xs font-bold text-pinkchaos">🪿 Goose Wrangler</span>
+          </div>
+        </div>
+
+        <!-- Art Gloop Discord Card -->
+        <div class="bg-gradient-to-br from-deepteal to-deepframe rounded-3xl p-6 sm:p-7 wood-frame text-cream flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-iceblue/20 text-iceblue text-xs font-bold border border-iceblue/40">
+              <span>🫧</span> Community Hangout
+            </div>
+            <h3 class="font-display font-bold text-2xl text-cream">
+              Join the Art Gloop Discord!
+            </h3>
+            <p class="text-sm text-cream/80 leading-relaxed">
+              Share your WIPs, swap brush packs, post pet photos, and get notified the second stream goes live.
+            </p>
+          </div>
+          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-mint hover:bg-pillgreen text-deepframe font-display font-bold text-sm shrink-0 shadow-lg transition-all">
+            Enter Art Gloop ↗
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Right: Twitch Subscription Tiers -->
+      <div class="dark-firefly-zone relative lg:col-span-6 bg-deepframe rounded-3xl p-6 sm:p-8 wood-frame text-cream flex flex-col justify-between space-y-6 overflow-hidden">
+        <div class="relative z-10">
+          <span class="text-firefly text-xs font-bold uppercase tracking-widest">Support the Grove</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-cream mt-0.5">
+            Twitch Sub Tiers & Perks
+          </h2>
+          <p class="text-sm text-cream/75 mt-1">
+            Subscribing unlocks custom forest emotes, crystal loyalty badges, and stream perks!
+          </p>
+        </div>
+
+        <div class="relative z-10 space-y-4">
+          <!-- Tier 1: Derpling (No sub price shown) -->
+          <div class="rounded-2xl bg-forest border-2 border-mint/50 p-4 sm:p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-mint text-deepframe font-display font-bold text-lg flex items-center justify-center shrink-0">
+              T1
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display font-bold text-xl text-cream">Derpling</h3>
+              </div>
+              <p class="text-sm text-cream/85">
+                Ad-free viewing, full suite of Derpling & Goose emotes, and evolving crystal sub badges.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tier 2: Cryptid -->
+          <div class="rounded-2xl bg-forest border-2 border-iceblue/60 p-4 sm:p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-iceblue text-deepframe font-display font-bold text-lg flex items-center justify-center shrink-0">
+              T2
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display font-bold text-xl text-cream">Cryptid</h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-iceblue/20 text-iceblue text-xs font-bold border border-iceblue/40">
+                  ★ Priority Requests
+                </span>
+              </div>
+              <p class="text-sm text-cream/85">
+                All Derpling perks plus <strong class="text-iceblue">priority requests</strong> during Sunday doodle & sketch streams and exclusive cryptid emotes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tier 3 (Named simply "Tier 3" with monthly raffle entry) -->
+          <div class="rounded-2xl bg-burgundy/60 border-2 border-pinkchaos p-4 sm:p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-pinkchaos text-cream font-display font-bold text-lg flex items-center justify-center shrink-0">
+              T3
+            </div>
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display font-bold text-xl text-firefly">Tier 3</h3>
+                <span class="px-2.5 py-0.5 rounded-lg bg-pinkchaos/30 text-cream text-xs font-bold border border-pinkchaos/60">
+                  🎟️ Monthly Raffle Entry
+                </span>
+              </div>
+              <p class="text-sm text-cream/90">
+                All T1 & T2 perks plus automatic <strong class="text-firefly">monthly art raffle entry</strong> for a free custom sketch piece!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-1 text-center">
+          <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-2xl bg-pillgreen hover:bg-mint text-deepframe font-display font-bold text-sm transition-all">
+            <span>Subscribe on Twitch</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Deep Frame Footer + Sleeping Goose Mascot + Hidden Menagerie Line -->
+  <footer class="dark-firefly-zone relative z-10 bg-deepframe border-t-4 border-wood py-8 px-4 text-center text-cream/75 text-sm mt-8">
+    
+    <!-- Cartoon Goose Sleeping on the Footer Edge -->
+    <div class="goose-mascot-instance absolute -top-11 left-6 sm:left-12 z-20 pointer-events-none select-none flex items-center gap-1" aria-hidden="true">
+      <svg class="w-16 h-12 drop-shadow-[0_4px_8px_rgba(10,22,14,0.65)]" viewBox="0 0 90 60" fill="none">
+        <g class="goose-party-hat hidden">
+          <polygon points="62,6 54,20 70,20" fill="#E7549A" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+        </g>
+        <!-- Curled Sleeping Goose Body & Tucked Neck -->
+        <path d="M16 44 C16 28, 42 26, 56 32 C64 22, 74 24, 72 34 C70 42, 62 48, 42 48 C24 48, 16 48, 16 44 Z" fill="#FFF6E0" stroke="#152A1B" stroke-width="3" stroke-linejoin="round"/>
+        <!-- Tucked Beak -->
+        <path d="M71 31 L81 33 L70 36 Z" fill="#F59E0B" stroke="#152A1B" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Closed Sleepy Eye -->
+        <path d="M62 30 Q64.5 32.5 67 30" stroke="#152A1B" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span class="text-xs font-display font-bold text-firefly -mt-5">zZz...</span>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto space-y-3">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 font-display font-bold text-cream">
+          <span class="text-iceblue">💎</span>
+          <span>AmaDerrp</span>
+          <span class="text-cream/45 text-xs font-body">• Interactive Design Prototype</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">Twitch</a>
+          <a href="https://vgen.co/amaderrp" target="_blank" rel="noopener noreferrer" class="hover:text-firefly transition-colors">VGen</a>
+          <a href="#home" class="hover:text-pinkchaos transition-colors">Back to Top ↑</a>
+        </div>
+      </div>
+
+      <!-- Easter Egg #6 (Tiny Goose Doodle) & Hidden Menagerie Footer Line -->
+      <div class="pt-3 border-t border-wood/40 flex flex-wrap items-center justify-center gap-2 text-xs text-cream/80 font-semibold">
+        <span>Hidden menagerie: 6 critters — did you find them all?</span>
+        <span class="easter-critter text-sm opacity-75 hover:opacity-100 hover:scale-125 transition-all cursor-pointer select-none" title="Found the 6th critter — a tiny goose! (6/6)">🪿</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Script: Fireflies, Cursor Firefly, Gallery Filtering, Active Nav & !honk Party Hat Chaos -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // ---------------------------------------------------------
+      // 1. Generate Hero Firefly Sparkles + Dark Section Drifting Fireflies
+      // ---------------------------------------------------------
+      const fireflyContainer = document.getElementById('hero-fireflies');
+      const fireflyCount = 18;
+
+      for (let i = 0; i < fireflyCount; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'firefly-dot';
+        const size = Math.floor(Math.random() * 6) + 5;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 96}%`;
+        dot.style.top = `${Math.random() * 92}%`;
+        dot.style.setProperty('--dur', `${(Math.random() * 4 + 4.5).toFixed(1)}s`);
+        dot.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+        fireflyContainer.appendChild(dot);
+      }
+
+      // Soft fireflies drifting slowly upward on dark sections
+      const darkZones = document.querySelectorAll('.dark-firefly-zone');
+      darkZones.forEach((zone) => {
+        for (let i = 0; i < 6; i++) {
+          const dot = document.createElement('span');
+          dot.className = 'dark-firefly';
+          dot.style.left = `${8 + Math.random() * 84}%`;
+          dot.style.bottom = `${8 + Math.random() * 35}%`;
+          dot.style.setProperty('--dur', `${(Math.random() * 4 + 7.5).toFixed(1)}s`);
+          dot.style.setProperty('--delay', `${(Math.random() * 5).toFixed(1)}s`);
+          zone.appendChild(dot);
+        }
+      });
+
+      // Subtle firefly that follows the mouse at a distance (smooth lazy lag)
+      const cursorFirefly = document.getElementById('cursor-firefly');
+      if (cursorFirefly) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let currentX = mouseX;
+        let currentY = mouseY;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX + 26;
+          mouseY = e.clientY + 26;
+        }, { passive: true });
+
+        function animateCursorFirefly() {
+          currentX += (mouseX - currentX) * 0.045;
+          currentY += (mouseY - currentY) * 0.045;
+          cursorFirefly.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+          requestAnimationFrame(animateCursorFirefly);
+        }
+        requestAnimationFrame(animateCursorFirefly);
+      }
+
+      // ---------------------------------------------------------
+      // 2. Working Gallery Filter Logic
+      // ---------------------------------------------------------
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const galleryCards = document.querySelectorAll('.gallery-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          // Update active button styles
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-mint', 'text-deepframe', 'shadow-md');
+            b.classList.add('bg-forest', 'text-cream');
+          });
+          btn.classList.add('active', 'bg-mint', 'text-deepframe', 'shadow-md');
+          btn.classList.remove('bg-forest', 'text-cream');
+
+          // Filter masonry items
+          galleryCards.forEach((card) => {
+            const cardCategory = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+              card.style.display = 'block';
+              card.style.opacity = '0';
+              requestAnimationFrame(() => {
+                card.style.opacity = '1';
+              });
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 3. Top Navigation Active State Switching & Smooth Scroll
+      // ---------------------------------------------------------
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('section[id]');
+
+      function setActiveNav(id) {
+        navLinks.forEach((link) => {
+          if (link.getAttribute('data-nav') === id) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetId = link.getAttribute('data-nav');
+          setActiveNav(targetId);
+        });
+      });
+
+      // Update active nav link while scrolling
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveNav(entry.target.id);
+            }
+          });
+        },
+        { rootMargin: '-30% 0px -55% 0px' }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+
+      // ---------------------------------------------------------
+      // 4. Interactive !honk Goose Chaos Button (Waddle + HONK! Burst + 10th Honk Party Hat)
+      // ---------------------------------------------------------
+      const honkBtn = document.getElementById('honk-btn');
+      const honkCounterEl = document.getElementById('honk-counter');
+      const honkStage = document.getElementById('honk-stage');
+      const gooseMascots = document.querySelectorAll('.goose-mascot-instance');
+      const partyHats = document.querySelectorAll('.goose-party-hat');
+      const heroGooseBubble = document.getElementById('hero-goose-bubble');
+      let honkCount = 0;
+
+      const honkMessages = [
+        'HONK!! 🪿✨',
+        'A wild goose stole the stylus!',
+        '!honk — Peace was never an option!',
+        'HONK! (Goose chaos +10)',
+        'The cryptid journal has been honked!'
+      ];
+
+      // Synthesize a playful double-honk using Web Audio API (no external URLs)
+      function playSynthHonk() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          [0, 0.14].forEach((offset, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(idx === 0 ? 310 : 340, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(195, now + offset + 0.11);
+
+            gain.gain.setValueAtTime(0.08, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.12);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.12);
+          });
+        } catch (e) {
+          // Audio blocked or unsupported; visual toast still runs
+        }
+      }
+
+      honkBtn.addEventListener('click', () => {
+        honkCount += 1;
+        honkCounterEl.textContent = honkCount;
+        playSynthHonk();
+
+        // Make the cartoon goose mascots waddle on every honk
+        gooseMascots.forEach((goose) => {
+          goose.classList.remove('goose-waddle');
+          void goose.offsetWidth; // trigger reflow for repeated clicks
+          goose.classList.add('goose-waddle');
+        });
+
+        // Every 10th honk, unlock the tiny party hat for the rest of the session
+        let isPartyMilestone = false;
+        if (honkCount % 10 === 0) {
+          isPartyMilestone = true;
+          partyHats.forEach((hat) => hat.classList.remove('hidden'));
+          if (heroGooseBubble) {
+            heroGooseBubble.textContent = 'HONK!! (party hat unlocked!)';
+          }
+        }
+
+        const msg = isPartyMilestone
+          ? `🎉 ${honkCount} HONKS! Tiny party hat unlocked!`
+          : `HONK! ${honkMessages[Math.floor(Math.random() * honkMessages.length)]}`;
+
+        const toast = document.createElement('div');
+        toast.className = 'honk-pop px-4 py-2.5 rounded-2xl bg-pinkchaos text-cream font-display font-bold text-sm border-2 border-cream/80 shadow-pink-pop flex items-center gap-2';
+        toast.innerHTML = `<span>🪿</span><span>${msg}</span>`;
+
+        honkStage.appendChild(toast);
+
+        // Keep max 3 toasts on screen
+        if (honkStage.children.length > 3) {
+          honkStage.removeChild(honkStage.firstChild);
+        }
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2200);
+      });
+
+    });
+  </script>
+</body>
+</html>
